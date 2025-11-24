@@ -41,6 +41,20 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Authentication Middleware
+const authenticateToken = (req, res, next) => {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+
+    if (!token) return res.status(401).json({ message: 'Authentication token required' });
+
+    jwt.verify(token, config.jwtSecret, (err, user) => {
+        if (err) return res.status(403).json({ message: 'Invalid or expired token' });
+        req.user = user;
+        next();
+    });
+};
+
 // Block access to server-side files when serving static assets
 const blockedPaths = ['/server.js', '/config.js', '/package.json', '/package-lock.json', '/reproduce_issue.js', '/.env'];
 app.use((req, res, next) => {
@@ -140,7 +154,9 @@ if (googleAuthEnabled) {
                             email: profile.emails[0].value,
                             paymentId: paymentId,
                             // Default values for required fields
-                            password: await bcrypt.hash(Math.random().toString(36), 10), // Random password
+                            paymentId: paymentId,
+                            // Default values for required fields
+                            password: Math.random().toString(36), // Random password (will be hashed by pre-save hook)
                             phone: 'Not Provided',
                             dob: new Date(),
                             gender: 'other',
@@ -245,7 +261,7 @@ app.post('/api/auth/login', async (req, res) => {
 });
 
 // User Routes
-app.get('/api/user/:email', async (req, res) => {
+app.get('/api/user/:email', authenticateToken, async (req, res) => {
     try {
         const user = await User.findOne({ email: req.params.email });
         if (!user) return res.status(404).json({ message: 'User not found' });
@@ -256,7 +272,7 @@ app.get('/api/user/:email', async (req, res) => {
 });
 
 // Application Routes
-app.get('/api/applications/:userId', async (req, res) => {
+app.get('/api/applications/:userId', authenticateToken, async (req, res) => {
     try {
         const applications = await Application.find({ userId: req.params.userId });
         res.json(applications);
@@ -265,13 +281,34 @@ app.get('/api/applications/:userId', async (req, res) => {
     }
 });
 
-app.post('/api/applications', async (req, res) => {
+app.post('/api/applications', authenticateToken, async (req, res) => {
     try {
         const application = new Application(req.body);
         await application.save();
         res.status(201).json(application);
     } catch (error) {
         res.status(500).json({ message: 'Error creating application', error: error.message });
+    }
+});
+
+// Payment Routes
+app.post('/api/payment/confirm', authenticateToken, async (req, res) => {
+    try {
+        const { amount, method } = req.body;
+        const userId = req.user.userId; // Extracted from token
+
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(404).json({ message: 'User not found' });
+        }
+
+        // Send confirmation email
+        await mailer.sendPaymentConfirmation(user, amount, method);
+
+        res.status(200).json({ message: 'Payment confirmation sent' });
+    } catch (error) {
+        console.error('Payment confirmation error:', error);
+        res.status(500).json({ message: 'Error processing payment confirmation' });
     }
 });
 
