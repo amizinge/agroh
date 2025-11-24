@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - West African Support for Small & Mid-Scale Agro Startups</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="database.js"></script>
+
+    <style>
+        :root {
+            --forest-green: #2D5016;
+            --earth-brown: #8B4513;
+            --golden-yellow: #DAA520;
+            --soft-cream: #F5F5DC;
+            --charcoal-gray: #36454F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--charcoal-gray);
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-accent {
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--earth-brown) 100%);
+        }
+
+        .btn-primary {
+            background: var(--forest-green);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--earth-brown);
+            transform: translateY(-2px);
+        }
+
+        .text-primary {
+            color: var(--forest-green);
+        }
+
+        .text-secondary {
+            color: var(--earth-brown);
+        }
+
+        .bg-accent {
+            background-color: var(--golden-yellow);
+        }
+
+        .form-input {
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 80, 22, 0.15);
+        }
+
+        .signup-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .step-indicator {
+            background: #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .step-indicator.active {
+            background: var(--forest-green);
+        }
+
+        .step-indicator.completed {
+            background: var(--golden-yellow);
+        }
+
+        .step-content {
+            display: none;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.5s ease;
+        }
+
+        .step-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .country-flag {
+            width: 24px;
+            height: 16px;
+            border-radius: 2px;
+            margin-right: 8px;
+        }
+
+        .progress-bar {
+            background: var(--golden-yellow);
+            height: 4px;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-display text-2xl font-bold text-primary">
+                        WASAMSAS
+                    </div>
+                    <div class="ml-2 text-sm text-gray-600">
+                        West African Support for Agro Startups
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors">Back to
+                        Home</a>
+                    <a href="login.html"
+                        class="border-2 border-primary text-primary px-4 py-2 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all">
+                        Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen flex items-center justify-center pt-16 pb-8 px-4">
+        <div class="max-w-6xl w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Side - Hero Content -->
+                <div class="fade-in">
+                    <div class="floating-animation">
+                        <div class="text-center lg:text-left mb-8">
+                            <h1 class="font-display text-4xl lg:text-5xl font-bold text-primary mb-6">
+                                Join West Africa's
+                                <span class="text-secondary">Agricultural Revolution</span>
+                            </h1>
+                            <p class="text-xl text-gray-600 leading-relaxed">
+                                Start your journey to agricultural success. Create your account to access grants,
+                                training, and a supportive community of farmers across West Africa.
+                            </p>
+                        </div>
+
+                        <!-- Benefits -->
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div
+                                    class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">Access Grant Funding</h3>
+                                    <p class="text-gray-600">Get funding from $10,000 to $120,000 for your agricultural
+                                        projects</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">Expert Training</h3>
+                                    <p class="text-gray-600">Learn modern farming techniques from agricultural experts
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">Community Support</h3>
+                                    <p class="text-gray-600">Connect with fellow farmers and mentors across West Africa
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                    <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900 mb-1">Market Access</h3>
+                                    <p class="text-gray-600">Get help selling your products to local and international
+                                        markets</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Signup Form -->
+                <div class="fade-in">
+                    <div class="signup-card p-8">
+                        <!-- Progress Indicator -->
+                        <div class="mb-8">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-sm font-medium text-gray-700">Registration Progress</span>
+                                <span id="progress-text" class="text-sm font-medium text-primary">Step 1 of 4</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div id="progress-bar" class="progress-bar w-1/4"></div>
+                            </div>
+                        </div>
+
+                        <!-- Step Indicators -->
+                        <div class="flex justify-between mb-8">
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="step-indicator active w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+                                    1</div>
+                                <span class="text-xs text-gray-600 mt-2 text-center">Personal Info</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+                                    2</div>
+                                <span class="text-xs text-gray-600 mt-2 text-center">Farm Details</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+                                    3</div>
+                                <span class="text-xs text-gray-600 mt-2 text-center">Experience</span>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div
+                                    class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+                                    4</div>
+                                <span class="text-xs text-gray-600 mt-2 text-center">Verification</span>
+                            </div>
+                        </div>
+
+                        <form id="signup-form">
+                            <!-- Step 1: Personal Information -->
+                            <div class="step-content active" id="step-1">
+                                <h3 class="font-display text-2xl font-bold text-primary mb-6">Personal Information</h3>
+
+                                <div class="space-y-6">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name
+                                                *</label>
+                                            <input type="text" name="firstName"
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                placeholder="Enter your first name" required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name
+                                                *</label>
+                                            <input type="text" name="lastName"
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                placeholder="Enter your last name" required>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address
+                                            *</label>
+                                        <input type="email" name="email"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Enter your email address" required>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number
+                                            *</label>
+                                        <div class="flex">
+                                            <select name="countryCode"
+                                                class="form-input px-3 py-3 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-gray-50">
+                                                <option value="+233">🇬🇭 +233</option>
+                                                <option value="+234">🇳🇬 +234</option>
+                                                <option value="+221">🇸🇳 +221</option>
+                                                <option value="+225">🇨🇮 +225</option>
+                                                <option value="+226">🇧🇫 +226</option>
+                                                <option value="+224">🇬🇳 +224</option>
+                                                <option value="+245">🇬🇼 +245</option>
+                                                <option value="+220">🇬🇲 +220</option>
+                                                <option value="+231">🇱🇷 +231</option>
+                                                <option value="+232">🇸🇱 +232</option>
+                                                <option value="+228">🇹🇬 +228</option>
+                                            </select>
+                                            <input type="tel" name="phoneNumber"
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-r-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                placeholder="Enter your phone number" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Date of Birth
+                                                *</label>
+                                            <input type="date" name="dateOfBirth"
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Gender *</label>
+                                            <select name="gender"
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                required>
+                                                <option value="">Select Gender</option>
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                                <option value="other">Other</option>
+                                                <option value="prefer-not-to-say">Prefer not to say</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Password *</label>
+                                        <input type="password" name="password"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Create a secure password" required>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password
+                                            *</label>
+                                        <input type="password" name="confirmPassword"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Confirm your password" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Farm Details -->
+                            <div class="step-content" id="step-2">
+                                <h3 class="font-display text-2xl font-bold text-primary mb-6">Farm Information</h3>
+
+                                <div class="space-y-6">
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Country
+                                                *</label>
+                                            <select name="country"
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                required>
+                                                <option value="">Select Country</option>
+                                                <option value="ghana">Ghana</option>
+                                                <option value="nigeria">Nigeria</option>
+                                                <option value="senegal">Senegal</option>
+                                                <option value="ivory-coast">Ivory Coast</option>
+                                                <option value="burkina-faso">Burkina Faso</option>
+                                                <option value="guinea">Guinea</option>
+                                                <option value="guinea-bissau">Guinea-Bissau</option>
+                                                <option value="gambia">Gambia</option>
+                                                <option value="liberia">Liberia</option>
+                                                <option value="sierra-leone">Sierra Leone</option>
+                                                <option value="togo">Togo</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Region/State
+                                                *</label>
+                                            <input type="text" name="region"
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                placeholder="Enter your region or state" required>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Farm Location
+                                            (Address) *</label>
+                                        <textarea name="farmAddress" rows="3"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Detailed address of your farm location" required></textarea>
+                                    </div>
+
+                                    <div class="grid md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Farm Size
+                                                (Hectares) *</label>
+                                            <input type="number" name="farmSize" min="0.1" step="0.1"
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                placeholder="Total farm area in hectares" required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Primary Farming
+                                                Type *</label>
+                                            <select name="farmingType"
+                                                class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                                required>
+                                                <option value="">Select Farming Type</option>
+                                                <option value="crop-cultivation">Crop Cultivation</option>
+                                                <option value="livestock">Livestock Farming</option>
+                                                <option value="fish-farming">Fish Farming</option>
+                                                <option value="piggery">Piggery</option>
+                                                <option value="mixed-farming">Mixed Farming</option>
+                                                <option value="agro-processing">Agro-processing</option>
+                                                <option value="poultry">Poultry Farming</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Years of Farming
+                                            Experience *</label>
+                                        <select name="experience"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            required>
+                                            <option value="">Select Experience Level</option>
+                                            <option value="0-1">0-1 years (Beginner)</option>
+                                            <option value="2-5">2-5 years (Intermediate)</option>
+                                            <option value="6-10">6-10 years (Experienced)</option>
+                                            <option value="10+">10+ years (Expert)</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Current Annual
+                                            Income (USD)</label>
+                                        <select name="income"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                            <option value="">Select Income Range</option>
+                                            <option value="0-5000">$0 - $5,000</option>
+                                            <option value="5000-10000">$5,000 - $10,000</option>
+                                            <option value="10000-25000">$10,000 - $25,000</option>
+                                            <option value="25000-50000">$25,000 - $50,000</option>
+                                            <option value="50000+">$50,000+</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Experience & Goals -->
+                            <div class="step-content" id="step-3">
+                                <h3 class="font-display text-2xl font-bold text-primary mb-6">Experience & Goals</h3>
+
+                                <div class="space-y-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Educational
+                                            Background</label>
+                                        <select name="education"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                            <option value="">Select Education Level</option>
+                                            <option value="primary">Primary Education</option>
+                                            <option value="secondary">Secondary Education</option>
+                                            <option value="vocational">Vocational Training</option>
+                                            <option value="diploma">Diploma</option>
+                                            <option value="bachelor">Bachelor's Degree</option>
+                                            <option value="master">Master's Degree</option>
+                                            <option value="phd">PhD</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Previous
+                                            Agricultural Training</label>
+                                        <div class="space-y-2">
+                                            <label class="flex items-center">
+                                                <input type="checkbox" name="training" value="extension-services"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                                <span class="ml-2 text-sm text-gray-700">Government Extension
+                                                    Services</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" name="training" value="ngo-training"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                                <span class="ml-2 text-sm text-gray-700">NGO Training Programs</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" name="training" value="private-training"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                                <span class="ml-2 text-sm text-gray-700">Private Training Courses</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" name="training" value="self-taught"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                                <span class="ml-2 text-sm text-gray-700">Self-taught/Experience</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" name="training" value="formal-education"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                                <span class="ml-2 text-sm text-gray-700">Formal Agricultural
+                                                    Education</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">What type of support
+                                            are you most interested in? *</label>
+                                        <div class="space-y-2">
+                                            <label class="flex items-center">
+                                                <input type="radio" name="supportType" value="funding"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300"
+                                                    required>
+                                                <span class="ml-2 text-sm text-gray-700">Funding/Grants</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="radio" name="supportType" value="training"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300">
+                                                <span class="ml-2 text-sm text-gray-700">Training/Education</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="radio" name="supportType" value="market-access"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300">
+                                                <span class="ml-2 text-sm text-gray-700">Market Access</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="radio" name="supportType" value="technology"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300">
+                                                <span class="ml-2 text-sm text-gray-700">Modern Technology</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="radio" name="supportType" value="mentorship"
+                                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300">
+                                                <span class="ml-2 text-sm text-gray-700">Mentorship/Guidance</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Tell us about your
+                                            farming goals *</label>
+                                        <textarea name="goals" rows="4"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Describe your short-term and long-term farming goals..."
+                                            required></textarea>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">How did you hear
+                                            about us?</label>
+                                        <select name="hearAbout"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                            <option value="">Select Source</option>
+                                            <option value="social-media">Social Media</option>
+                                            <option value="friend-referral">Friend/Colleague Referral</option>
+                                            <option value="government-office">Government Office</option>
+                                            <option value="ngo">NGO/Development Organization</option>
+                                            <option value="radio-tv">Radio/TV Advertisement</option>
+                                            <option value="website-search">Website/Search Engine</option>
+                                            <option value="community-meeting">Community Meeting</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Verification -->
+                            <div class="step-content" id="step-4">
+                                <h3 class="font-display text-2xl font-bold text-primary mb-6">Account Verification</h3>
+
+                                <div class="space-y-6">
+                                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                        <div class="flex">
+                                            <svg class="h-5 w-5 text-yellow-400 mt-0.5" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                            <div class="ml-3">
+                                                <h3 class="text-sm font-medium text-yellow-800">Identity Verification
+                                                    Required</h3>
+                                                <p class="mt-1 text-sm text-yellow-700">To comply with financial
+                                                    regulations, we need to verify your identity before processing grant
+                                                    applications.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">ID Type *</label>
+                                        <select name="idType"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            required>
+                                            <option value="">Select ID Type</option>
+                                            <option value="national-id">National ID Card</option>
+                                            <option value="passport">Passport</option>
+                                            <option value="drivers-license">Driver's License</option>
+                                            <option value="voters-card">Voter's Card</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">ID Number *</label>
+                                        <input type="text" name="idNumber"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Enter your ID number" required>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Upload ID Document
+                                            *</label>
+                                        <div
+                                            class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-primary transition-colors">
+                                            <div class="space-y-1 text-center">
+                                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor"
+                                                    fill="none" viewBox="0 0 48 48">
+                                                    <path
+                                                        d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02"
+                                                        stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg>
+                                                <div class="flex text-sm text-gray-600">
+                                                    <label for="id-upload"
+                                                        class="relative cursor-pointer bg-white rounded-md font-medium text-primary hover:text-secondary focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary">
+                                                        <span>Upload a file</span>
+                                                        <input id="id-upload" name="idDocument" type="file"
+                                                            class="sr-only" accept="image/*,.pdf">
+                                                    </label>
+                                                    <p class="pl-1">or drag and drop</p>
+                                                </div>
+                                                <p class="text-xs text-gray-500">PNG, JPG, PDF up to 10MB</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Emergency Contact
+                                            Name *</label>
+                                        <input type="text" name="emergencyContactName"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Full name of emergency contact" required>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Emergency Contact
+                                            Phone *</label>
+                                        <input type="tel" name="emergencyContactPhone"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Phone number of emergency contact" required>
+                                    </div>
+
+                                    <div class="space-y-3">
+                                        <label class="flex items-start">
+                                            <input type="checkbox" name="terms"
+                                                class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1"
+                                                required>
+                                            <span class="ml-2 text-sm text-gray-700">
+                                                I agree to the <a href="#"
+                                                    class="text-primary hover:text-secondary">Terms of Service</a> and
+                                                <a href="#" class="text-primary hover:text-secondary">Privacy Policy</a>
+                                            </span>
+                                        </label>
+
+                                        <label class="flex items-start">
+                                            <input type="checkbox" name="communications"
+                                                class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1">
+                                            <span class="ml-2 text-sm text-gray-700">
+                                                I want to receive updates about grant opportunities and agricultural
+                                                tips via email and SMS
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="flex justify-between mt-8">
+                                <button type="button" id="prev-btn"
+                                    class="hidden px-6 py-3 border border-gray-300 rounded-lg text-gray-700 font-semibold hover:bg-gray-50 transition-all"
+                                    onclick="previousStep()">
+                                    Previous
+                                </button>
+
+                                <div class="flex space-x-4 ml-auto">
+                                    <button type="button" id="next-btn"
+                                        class="btn-primary px-8 py-3 rounded-lg font-semibold transition-all"
+                                        onclick="nextStep()">
+                                        Next Step
+                                    </button>
+
+                                    <button type="submit" id="submit-btn"
+                                        class="hidden btn-primary px-8 py-3 rounded-lg font-semibold transition-all">
+                                        Create Account
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 text-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <p class="text-gray-700">Creating your account...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">
+                © 2024 West African Support for Small and Mid-Scale Agro Startups. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeSignupPage();
+        });
+
+        function initializeSignupPage() {
+            initializeAnimations();
+            initializeFormHandlers();
+            updateStepDisplay();
+        }
+
+        function initializeAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function initializeFormHandlers() {
+            const form = document.getElementById('signup-form');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                handleSignup(this);
+            });
+
+            // Real-time validation
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function () {
+                    validateField(this);
+                });
+            });
+        }
+
+        function nextStep() {
+            if (validateCurrentStep()) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    updateStepDisplay();
+
+                    // Animate to next step
+                    anime({
+                        targets: `#step-${currentStep}`,
+                        translateX: [50, 0],
+                        opacity: [0, 1],
+                        duration: 500,
+                        easing: 'easeOutQuad'
+                    });
+                }
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStepDisplay();
+
+                // Animate to previous step
+                anime({
+                    targets: `#step-${currentStep}`,
+                    translateX: [-50, 0],
+                    opacity: [0, 1],
+                    duration: 500,
+                    easing: 'easeOutQuad'
+                });
+            }
+        }
+
+        function updateStepDisplay() {
+            // Update progress bar
+            const progressBar = document.getElementById('progress-bar');
+            const progressText = document.getElementById('progress-text');
+            const progressPercentage = (currentStep / totalSteps) * 100;
+
+            progressBar.style.width = `${progressPercentage}%`;
+            progressText.textContent = `Step ${currentStep} of ${totalSteps}`;
+
+            // Update step indicators
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                const stepNumber = index + 1;
+                indicator.classList.remove('active', 'completed');
+
+                if (stepNumber === currentStep) {
+                    indicator.classList.add('active');
+                } else if (stepNumber < currentStep) {
+                    indicator.classList.add('completed');
+                }
+            });
+
+            // Show/hide step content
+            document.querySelectorAll('.step-content').forEach((content, index) => {
+                const stepNumber = index + 1;
+                content.classList.remove('active');
+
+                if (stepNumber === currentStep) {
+                    content.classList.add('active');
+                }
+            });
+
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            // Show/hide previous button
+            if (currentStep > 1) {
+                prevBtn.classList.remove('hidden');
+            } else {
+                prevBtn.classList.add('hidden');
+            }
+
+            // Show/hide next/submit buttons
+            if (currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+        }
+
+        function validateCurrentStep() {
+            const currentStepElement = document.getElementById(`step-${currentStep}`);
+            const requiredFields = currentStepElement.querySelectorAll('input[required], select[required], textarea[required], input[type="radio"][required], input[type="checkbox"][required]');
+
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!validateField(field)) {
+                    isValid = false;
+                }
+            });
+
+            // Special validation for radio buttons
+            const radioGroups = currentStepElement.querySelectorAll('input[type="radio"][required]');
+            const radioNames = [...new Set(Array.from(radioGroups).map(radio => radio.name))];
+
+            radioNames.forEach(name => {
+                const group = currentStepElement.querySelectorAll(`input[name="${name}"]`);
+                const isGroupValid = Array.from(group).some(radio => radio.checked);
+
+                if (!isGroupValid) {
+                    isValid = false;
+                    group.forEach(radio => {
+                        radio.classList.add('border-red-500');
+                    });
+                }
+            });
+
+            return isValid;
+        }
+
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+
+            // Remove existing error styling
+            field.classList.remove('border-red-500');
+
+            // Check if field is required and empty
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+            }
+
+            // Email validation
+            if (field.type === 'email' && value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(value)) {
+                    isValid = false;
+                }
+            }
+
+            // Phone validation
+            if (field.type === 'tel' && value) {
+                const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                if (!phoneRegex.test(value.replace(/\s/g, ''))) {
+                    isValid = false;
+                }
+            }
+
+            // Password confirmation
+            if (field.name === 'confirmPassword') {
+                const password = document.querySelector('input[name="password"]').value;
+                if (value !== password) {
+                    isValid = false;
+                }
+            }
+
+            // Apply error styling if invalid
+            if (!isValid) {
+                field.classList.add('border-red-500');
+            }
+
+            return isValid;
+        }
+
+        function handleSignup(form) {
+            if (!validateCurrentStep()) {
+                showNotification('Please complete all required fields correctly', 'warning');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading-overlay').classList.remove('hidden');
+
+            // Simulate signup process
+            setTimeout(async () => {
+
+                try {
+                    // Collect form data
+                    const formData = new FormData(form);
+                    const userData = {};
+
+                    for (let [key, value] of formData.entries()) {
+                        userData[key] = value;
+                    }
+
+                    // Fix data types and field names for backend
+                    userData.phone = formData.get('countryCode') + formData.get('phoneNumber');
+                    userData.dob = formData.get('dateOfBirth');
+                    userData.training = formData.get('training') === 'on';
+                    userData.farmSize = Number(formData.get('farmSize'));
+
+                    // Create user in database
+                    const response = await database.createUser(userData);
+
+                    document.getElementById('loading-overlay').classList.add('hidden');
+
+                    if (response && response.token) {
+                        showNotification('Account created successfully! Welcome to WASAMSAS!', 'success');
+
+                        // Store session info
+                        const sessionData = {
+                            email: response.user.email,
+                            firstName: response.user.firstName,
+                            lastName: response.user.lastName,
+                            userId: response.user._id,
+                            paymentId: response.user.paymentId,
+                            token: response.token,
+                            loginTime: new Date().toISOString()
+                        };
+
+                        localStorage.setItem('wasamsas_user', JSON.stringify(sessionData));
+
+                        // Redirect to dashboard after 2 seconds
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 2000);
+                    } else {
+                        showNotification('Failed to create account. Please try again.', 'error');
+                    }
+                } catch (error) {
+                    document.getElementById('loading-overlay').classList.add('hidden');
+                    showNotification(error.message || 'An error occurred during signup', 'error');
+                }
+            }, 1500);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${getNotificationStyles(type)}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        ${getNotificationIcon(type)}
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                    <div class="ml-auto pl-3">
+                        <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+
+            anime({
+                targets: notification,
+                translateX: [300, 0],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        function getNotificationStyles(type) {
+            const styles = {
+                'info': 'bg-blue-50 border border-blue-200 text-blue-800',
+                'success': 'bg-green-50 border border-green-200 text-green-800',
+                'warning': 'bg-yellow-50 border border-yellow-200 text-yellow-800',
+                'error': 'bg-red-50 border border-red-200 text-red-800'
+            };
+            return styles[type] || styles.info;
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'info': '<svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>',
+                'success': '<svg class="h-5 w-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>',
+                'warning': '<svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>',
+                'error': '<svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>'
+            };
+            return icons[type] || icons.info;
+        }
+    </script>
+</body>
+
+</html>

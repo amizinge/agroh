@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Verification - West African Support for Small & Mid-Scale Agro Startups</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <style>
+        :root {
+            --forest-green: #2D5016;
+            --earth-brown: #8B4513;
+            --golden-yellow: #DAA520;
+            --soft-cream: #F5F5DC;
+            --charcoal-gray: #36454F;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--charcoal-gray);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-accent {
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--earth-brown) 100%);
+        }
+        
+        .btn-primary {
+            background: var(--forest-green);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: var(--earth-brown);
+            transform: translateY(-2px);
+        }
+        
+        .text-primary {
+            color: var(--forest-green);
+        }
+        
+        .text-secondary {
+            color: var(--earth-brown);
+        }
+        
+        .bg-accent {
+            background-color: var(--golden-yellow);
+        }
+        
+        .kyc-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 80, 22, 0.15);
+        }
+        
+        .upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--forest-green);
+            background-color: #f9fafb;
+        }
+        
+        .upload-area.dragover {
+            border-color: var(--golden-yellow);
+            background-color: #fef3c7;
+        }
+        
+        .uploaded-file {
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: between;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+        
+        .progress-step::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+        
+        .progress-step:last-child::after {
+            display: none;
+        }
+        
+        .progress-step.completed::after {
+            background: var(--golden-yellow);
+        }
+        
+        .progress-step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #6b7280;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .progress-step.completed .progress-step-number {
+            background: var(--golden-yellow);
+            color: white;
+        }
+        
+        .progress-step.active .progress-step-number {
+            background: var(--forest-green);
+            color: white;
+        }
+        
+        .progress-step-label {
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        
+        .progress-step.completed .progress-step-label,
+        .progress-step.active .progress-step-label {
+            color: var(--forest-green);
+            font-weight: 600;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .verification-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        
+        .status-verified {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .document-preview {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-display text-2xl font-bold text-primary">
+                        WASAMSAS
+                    </div>
+                    <div class="ml-2 text-sm text-gray-600">
+                        West African Support for Agro Startups
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="dashboard.html" class="text-gray-700 hover:text-primary font-medium transition-colors">Dashboard</a>
+                    <div class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">
+                        KYC Verification
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen flex items-center justify-center pt-16 pb-8 px-4">
+        <div class="max-w-6xl w-full">
+            <!-- Progress Steps -->
+            <div class="mb-8 fade-in">
+                <div class="progress-steps">
+                    <div class="progress-step completed">
+                        <div class="progress-step-number">1</div>
+                        <div class="progress-step-label">Application</div>
+                    </div>
+                    <div class="progress-step completed">
+                        <div class="progress-step-number">2</div>
+                        <div class="progress-step-label">Payment</div>
+                    </div>
+                    <div class="progress-step active">
+                        <div class="progress-step-number">3</div>
+                        <div class="progress-step-label">KYC Verification</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="progress-step-number">4</div>
+                        <div class="progress-step-label">Processing</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- KYC Form -->
+                <div class="lg:col-span-2">
+                    <div class="kyc-card p-8 fade-in">
+                        <div class="text-center mb-8">
+                            <h1 class="font-display text-3xl font-bold text-primary mb-2">Identity Verification</h1>
+                            <p class="text-gray-600">Complete your KYC verification to finalize your grant application</p>
+                        </div>
+                        
+                        <!-- Verification Status -->
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-8">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <svg class="h-6 w-6 text-blue-600 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <div>
+                                        <h4 class="font-semibold text-blue-900">Verification Status</h4>
+                                        <p class="text-sm text-blue-700">Please upload required documents for verification</p>
+                                    </div>
+                                </div>
+                                <span class="verification-status status-pending">Pending</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Personal Information -->
+                        <div class="mb-8">
+                            <h3 class="font-display text-xl font-bold text-primary mb-6">Personal Information</h3>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name (as on ID) *</label>
+                                    <input 
+                                        type="text" 
+                                        name="fullName"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Enter your full legal name"
+                                        value="Amina Diallo"
+                                        readonly
+                                    >
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date of Birth *</label>
+                                    <input 
+                                        type="date" 
+                                        name="dateOfBirth"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        value="1985-03-15"
+                                        readonly
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Nationality *</label>
+                                    <select 
+                                        name="nationality"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    >
+                                        <option value="">Select Nationality</option>
+                                        <option value="ghanaian" selected>Ghanaian</option>
+                                        <option value="nigerian">Nigerian</option>
+                                        <option value="senegalese">Senegalese</option>
+                                        <option value="ivorian">Ivorian</option>
+                                        <option value="burkinabe">Burkinabe</option>
+                                        <option value="guinean">Guinean</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Gender *</label>
+                                    <select 
+                                        name="gender"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    >
+                                        <option value="">Select Gender</option>
+                                        <option value="female" selected>Female</option>
+                                        <option value="male">Male</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Identity Documents -->
+                        <div class="mb-8">
+                            <h3 class="font-display text-xl font-bold text-primary mb-6">Identity Documents</h3>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">ID Type *</label>
+                                    <select 
+                                        name="idType"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    >
+                                        <option value="">Select ID Type</option>
+                                        <option value="national-id" selected>National ID Card</option>
+                                        <option value="passport">Passport</option>
+                                        <option value="drivers-license">Driver's License</option>
+                                        <option value="voters-card">Voter's Card</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">ID Number *</label>
+                                    <input 
+                                        type="text" 
+                                        name="idNumber"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Enter your ID number"
+                                    >
+                                </div>
+                            </div>
+                            
+                            <!-- ID Document Upload -->
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Upload ID Document *</label>
+                                <div class="upload-area" id="id-upload-area">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <div class="text-lg font-medium text-gray-700 mb-2">Upload ID Document</div>
+                                    <div class="text-sm text-gray-500 mb-2">Click to browse or drag and drop</div>
+                                    <div class="text-xs text-gray-400">PNG, JPG, PDF up to 5MB</div>
+                                    <input 
+                                        type="file" 
+                                        id="id-document"
+                                        class="hidden"
+                                        accept="image/*,.pdf"
+                                        onchange="handleFileUpload(this, 'id-preview')"
+                                    >
+                                </div>
+                                <div id="id-preview" class="hidden"></div>
+                            </div>
+                            
+                            <!-- Selfie Upload -->
+                            <div class="mb-6">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Upload Selfie with ID *</label>
+                                <div class="upload-area" id="selfie-upload-area">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                        <path d="M16 34V20m0 0V6a4 4 0 014-4h4a4 4 0 014 4v14m0 0v14m0-14h-8m8 0h8m-8 14V20m0 0h8M12 34h24m-24 0v4a2 2 0 002 2h20a2 2 0 002-2v-4m-24 0h24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <div class="text-lg font-medium text-gray-700 mb-2">Upload Selfie</div>
+                                    <div class="text-sm text-gray-500 mb-2">Take a clear photo holding your ID next to your face</div>
+                                    <div class="text-xs text-gray-400">PNG, JPG up to 3MB</div>
+                                    <input 
+                                        type="file" 
+                                        id="selfie-document"
+                                        class="hidden"
+                                        accept="image/*"
+                                        onchange="handleFileUpload(this, 'selfie-preview')"
+                                    >
+                                </div>
+                                <div id="selfie-preview" class="hidden"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Address Verification -->
+                        <div class="mb-8">
+                            <h3 class="font-display text-xl font-bold text-primary mb-6">Address Verification</h3>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Current Address *</label>
+                                    <textarea 
+                                        name="currentAddress"
+                                        rows="3"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Enter your complete current address"
+                                    ></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Proof of Address *</label>
+                                    <select 
+                                        name="addressProofType"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    >
+                                        <option value="">Select Document Type</option>
+                                        <option value="utility-bill">Utility Bill (within 3 months)</option>
+                                        <option value="bank-statement">Bank Statement (within 3 months)</option>
+                                        <option value="government-letter">Government Letter</option>
+                                        <option value="tenancy-agreement">Tenancy Agreement</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <div class="upload-area" id="address-upload-area">
+                                        <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                            <path d="M16 34V20m0 0V6a4 4 0 014-4h4a4 4 0 014 4v14m0 0v14m0-14h-8m8 0h8m-8 14V20m0 0h8M12 34h24m-24 0v4a2 2 0 002 2h20a2 2 0 002-2v-4m-24 0h24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <div class="text-lg font-medium text-gray-700 mb-2">Upload Address Proof</div>
+                                        <div class="text-sm text-gray-500 mb-2">Utility bill, bank statement, or official letter</div>
+                                        <div class="text-xs text-gray-400">PNG, JPG, PDF up to 3MB</div>
+                                        <input 
+                                            type="file" 
+                                            id="address-document"
+                                            class="hidden"
+                                            accept="image/*,.pdf"
+                                            onchange="handleFileUpload(this, 'address-preview')"
+                                        >
+                                    </div>
+                                    <div id="address-preview" class="hidden"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Farm Verification -->
+                        <div class="mb-8">
+                            <h3 class="font-display text-xl font-bold text-primary mb-6">Farm Verification</h3>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Farm Location (GPS Coordinates)</label>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <input 
+                                            type="text" 
+                                            name="latitude"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Latitude (e.g., 9.0820)"
+                                        >
+                                        <input 
+                                            type="text" 
+                                            name="longitude"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="Longitude (e.g., 8.6753)"
+                                        >
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Farm Photos *</label>
+                                    <div class="upload-area" id="farm-upload-area">
+                                        <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                            <path d="M16 34V20m0 0V6a4 4 0 014-4h4a4 4 0 014 4v14m0 0v14m0-14h-8m8 0h8m-8 14V20m0 0h8M12 34h24m-24 0v4a2 2 0 002 2h20a2 2 0 002-2v-4m-24 0h24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                        <div class="text-lg font-medium text-gray-700 mb-2">Upload Farm Photos</div>
+                                        <div class="text-sm text-gray-500 mb-2">Multiple photos showing different angles of your farm</div>
+                                        <div class="text-xs text-gray-400">PNG, JPG up to 5MB each</div>
+                                        <input 
+                                            type="file" 
+                                            id="farm-photos"
+                                            class="hidden"
+                                            accept="image/*"
+                                            multiple
+                                            onchange="handleMultipleFiles(this, 'farm-preview')"
+                                        >
+                                    </div>
+                                    <div id="farm-preview" class="hidden"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Emergency Contact -->
+                        <div class="mb-8">
+                            <h3 class="font-display text-xl font-bold text-primary mb-6">Emergency Contact</h3>
+                            
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Contact Name *</label>
+                                    <input 
+                                        type="text" 
+                                        name="emergencyName"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Full name of emergency contact"
+                                    >
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Contact Phone *</label>
+                                    <input 
+                                        type="tel" 
+                                        name="emergencyPhone"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Phone number"
+                                    >
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Relationship to You *</label>
+                                <select 
+                                    name="emergencyRelationship"
+                                    class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                >
+                                    <option value="">Select Relationship</option>
+                                    <option value="spouse">Spouse</option>
+                                    <option value="parent">Parent</option>
+                                    <option value="sibling">Sibling</option>
+                                    <option value="child">Child</option>
+                                    <option value="relative">Other Relative</option>
+                                    <option value="friend">Friend</option>
+                                    <option value="neighbor">Neighbor</option>
+                                    <option value="business-partner">Business Partner</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Declaration -->
+                        <div class="mb-8">
+                            <div class="bg-gray-50 rounded-lg p-6">
+                                <h4 class="font-semibold text-gray-900 mb-4">Declaration</h4>
+                                <div class="space-y-3 text-sm text-gray-700">
+                                    <label class="flex items-start">
+                                        <input type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1">
+                                        <span class="ml-2">I confirm that all information provided is true and accurate to the best of my knowledge</span>
+                                    </label>
+                                    <label class="flex items-start">
+                                        <input type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1">
+                                        <span class="ml-2">I consent to the verification of my identity and farm information</span>
+                                    </label>
+                                    <label class="flex items-start">
+                                        <input type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1">
+                                        <span class="ml-2">I understand that providing false information may result in application rejection</span>
+                                    </label>
+                                    <label class="flex items-start">
+                                        <input type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1">
+                                        <span class="ml-2">I agree to the <a href="#" class="text-primary hover:text-secondary">Terms and Conditions</a> and <a href="#" class="text-primary hover:text-secondary">Privacy Policy</a></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button 
+                            id="submit-kyc"
+                            class="w-full btn-primary py-4 rounded-lg font-accent font-semibold text-lg hover:shadow-lg transition-all"
+                            onclick="submitKYC()"
+                        >
+                            Submit KYC Verification
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- KYC Summary -->
+                <div class="lg:col-span-1">
+                    <div class="kyc-card p-6 fade-in">
+                        <h3 class="font-display text-xl font-bold text-primary mb-6">Verification Summary</h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Application ID:</span>
+                                <span class="font-semibold">RCE-2024-001</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Applicant:</span>
+                                <span class="font-semibold">Amina Diallo</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Grant Type:</span>
+                                <span class="font-semibold">Rice Cultivation</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Status:</span>
+                                <span class="verification-status status-pending">Pending</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Required Documents -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-gray-900 mb-3">Required Documents</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center">
+                                    <svg class="h-4 w-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-gray-600">Government-issued ID</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <svg class="h-4 w-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-gray-600">Selfie with ID</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <svg class="h-4 w-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-gray-600">Proof of address</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <svg class="h-4 w-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-gray-600">Farm location photos</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Processing Time -->
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                            <div class="flex items-center">
+                                <svg class="h-5 w-5 text-yellow-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-yellow-800">Processing Time</h4>
+                                    <p class="text-sm text-yellow-700">2-5 business days</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Support -->
+                        <div class="text-center">
+                            <p class="text-sm text-gray-600 mb-2">Need help with verification?</p>
+                            <a href="#contact" class="text-primary hover:text-secondary font-semibold text-sm">
+                                Contact Support
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Verification Tips -->
+                    <div class="kyc-card p-6 mt-6 fade-in">
+                        <h4 class="font-semibold text-gray-900 mb-4">Verification Tips</h4>
+                        
+                        <div class="space-y-3 text-sm text-gray-600">
+                            <div class="flex items-start">
+                                <svg class="h-4 w-4 text-primary mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Ensure all documents are clearly visible and not expired</span>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <svg class="h-4 w-4 text-primary mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Take photos in good lighting with a plain background</span>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <svg class="h-4 w-4 text-primary mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Include your face and ID clearly in the selfie</span>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <svg class="h-4 w-4 text-primary mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                <span>Farm photos should show clear evidence of agricultural activity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">
+                © 2024 West African Support for Small and Mid-Scale Agro Startups. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 text-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <p class="text-gray-700">Submitting verification...</p>
+            <p class="text-sm text-gray-500 mt-2">Please do not close this window</p>
+        </div>
+    </div>
+
+    <script>
+        let uploadedFiles = {
+            id: null,
+            selfie: null,
+            address: null,
+            farm: []
+        };
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeKYCPage();
+        });
+
+        function initializeKYCPage() {
+            initializeAnimations();
+            initializeFileUploads();
+            loadUserData();
+        }
+
+        function initializeAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function initializeFileUploads() {
+            // Set up click handlers for upload areas
+            const uploadAreas = document.querySelectorAll('.upload-area');
+            
+            uploadAreas.forEach(area => {
+                area.addEventListener('click', function() {
+                    const fileInput = this.querySelector('input[type="file"]');
+                    if (fileInput) {
+                        fileInput.click();
+                    }
+                });
+                
+                // Drag and drop functionality
+                area.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('dragover');
+                });
+                
+                area.addEventListener('dragleave', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('dragover');
+                });
+                
+                area.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('dragover');
+                    
+                    const files = e.dataTransfer.files;
+                    const fileInput = this.querySelector('input[type="file"]');
+                    
+                    if (files.length > 0 && fileInput) {
+                        fileInput.files = files;
+                        
+                        // Trigger the change event
+                        const event = new Event('change');
+                        fileInput.dispatchEvent(event);
+                    }
+                });
+            });
+        }
+
+        function handleFileUpload(input, previewId) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            // Validate file size (5MB limit)
+            if (file.size > 5 * 1024 * 1024) {
+                showNotification('File size must be less than 5MB', 'error');
+                return;
+            }
+            
+            // Validate file type
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'];
+            if (!allowedTypes.includes(file.type)) {
+                showNotification('Please upload only images or PDF files', 'error');
+                return;
+            }
+            
+            // Store file reference
+            if (previewId.includes('id')) uploadedFiles.id = file;
+            else if (previewId.includes('selfie')) uploadedFiles.selfie = file;
+            else if (previewId.includes('address')) uploadedFiles.address = file;
+            
+            // Create preview
+            const preview = document.getElementById(previewId);
+            preview.innerHTML = '';
+            preview.classList.remove('hidden');
+            
+            const filePreview = document.createElement('div');
+            filePreview.className = 'uploaded-file';
+            
+            if (file.type.startsWith('image/')) {
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.className = 'document-preview mr-3';
+                filePreview.appendChild(img);
+            } else {
+                const icon = document.createElement('div');
+                icon.className = 'w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-3';
+                icon.innerHTML = '<svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"/></svg>';
+                filePreview.appendChild(icon);
+            }
+            
+            const fileInfo = document.createElement('div');
+            fileInfo.className = 'flex-1';
+            fileInfo.innerHTML = `
+                <div class="font-medium text-gray-900">${file.name}</div>
+                <div class="text-sm text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+            `;
+            filePreview.appendChild(fileInfo);
+            
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'text-red-500 hover:text-red-700';
+            removeBtn.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>';
+            removeBtn.onclick = () => removeFile(previewId, input);
+            filePreview.appendChild(removeBtn);
+            
+            preview.appendChild(filePreview);
+            
+            showNotification('File uploaded successfully', 'success');
+        }
+
+        function handleMultipleFiles(input, previewId) {
+            const files = Array.from(input.files);
+            if (files.length === 0) return;
+            
+            // Validate each file
+            for (let file of files) {
+                if (file.size > 5 * 1024 * 1024) {
+                    showNotification('All files must be less than 5MB', 'error');
+                    return;
+                }
+                
+                if (!file.type.startsWith('image/')) {
+                    showNotification('Please upload only image files', 'error');
+                    return;
+                }
+            }
+            
+            // Store files
+            uploadedFiles.farm = files;
+            
+            // Create previews
+            const preview = document.getElementById(previewId);
+            preview.innerHTML = '';
+            preview.classList.remove('hidden');
+            
+            files.forEach((file, index) => {
+                const filePreview = document.createElement('div');
+                filePreview.className = 'uploaded-file';
+                
+                const img = document.createElement('img');
+                img.src = URL.createObjectURL(file);
+                img.className = 'document-preview mr-3';
+                filePreview.appendChild(img);
+                
+                const fileInfo = document.createElement('div');
+                fileInfo.className = 'flex-1';
+                fileInfo.innerHTML = `
+                    <div class="font-medium text-gray-900">${file.name}</div>
+                    <div class="text-sm text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                `;
+                filePreview.appendChild(fileInfo);
+                
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'text-red-500 hover:text-red-700';
+                removeBtn.innerHTML = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>';
+                removeBtn.onclick = () => removeFarmFile(index, input);
+                filePreview.appendChild(removeBtn);
+                
+                preview.appendChild(filePreview);
+            });
+            
+            showNotification(`${files.length} files uploaded successfully`, 'success');
+        }
+
+        function removeFile(previewId, input) {
+            const preview = document.getElementById(previewId);
+            preview.innerHTML = '';
+            preview.classList.add('hidden');
+            
+            input.value = '';
+            
+            // Remove from stored files
+            if (previewId.includes('id')) uploadedFiles.id = null;
+            else if (previewId.includes('selfie')) uploadedFiles.selfie = null;
+            else if (previewId.includes('address')) uploadedFiles.address = null;
+            
+            showNotification('File removed', 'info');
+        }
+
+        function removeFarmFile(index, input) {
+            uploadedFiles.farm.splice(index, 1);
+            
+            // Recreate preview
+            const preview = document.getElementById('farm-preview');
+            preview.innerHTML = '';
+            
+            if (uploadedFiles.farm.length === 0) {
+                preview.classList.add('hidden');
+                input.value = '';
+            } else {
+                uploadedFiles.farm.forEach((file, i) => {
+                    // Recreate file preview (simplified for demo)
+                    const filePreview = document.createElement('div');
+                    filePreview.className = 'uploaded-file';
+                    filePreview.innerHTML = `
+                        <div class="flex-1">
+                            <div class="font-medium text-gray-900">${file.name}</div>
+                            <div class="text-sm text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                        </div>
+                        <button onclick="removeFarmFile(${i}, document.getElementById('farm-photos'))" class="text-red-500 hover:text-red-700">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                        </button>
+                    `;
+                    preview.appendChild(filePreview);
+                });
+            }
+            
+            showNotification('File removed', 'info');
+        }
+
+        function loadUserData() {
+            // Load user data from localStorage or API
+            const userData = localStorage.getItem('wasamsas_user');
+            if (userData) {
+                const user = JSON.parse(userData);
+                // Populate form fields with user data
+                console.log('User data loaded:', user);
+            }
+        }
+
+        function submitKYC() {
+            // Validate required fields
+            const requiredFields = document.querySelectorAll('input[required], select[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+            
+            // Check if files are uploaded
+            if (!uploadedFiles.id || !uploadedFiles.selfie || !uploadedFiles.address || uploadedFiles.farm.length === 0) {
+                showNotification('Please upload all required documents', 'warning');
+                isValid = false;
+            }
+            
+            // Check declarations
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            
+            if (checkboxes.length !== checkedBoxes.length) {
+                showNotification('Please accept all terms and conditions', 'warning');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                showNotification('Please complete all required fields', 'error');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loading-overlay').classList.remove('hidden');
+            
+            // Simulate KYC submission
+            setTimeout(() => {
+                document.getElementById('loading-overlay').classList.add('hidden');
+                
+                // Store KYC data
+                const kycData = {
+                    status: 'submitted',
+                    submittedAt: new Date().toISOString(),
+                    documents: Object.keys(uploadedFiles).length,
+                    verificationId: 'KYC-' + Date.now()
+                };
+                
+                localStorage.setItem('kyc_data', JSON.stringify(kycData));
+                
+                showNotification('KYC verification submitted successfully! You will be notified within 2-5 business days.', 'success');
+                
+                // Redirect to dashboard
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 3000);
+                
+            }, 3000);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${getNotificationStyles(type)}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        ${getNotificationIcon(type)}
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                    <div class="ml-auto pl-3">
+                        <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+            
+            anime({
+                targets: notification,
+                translateX: [300, 0],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        function getNotificationStyles(type) {
+            const styles = {
+                'info': 'bg-blue-50 border border-blue-200 text-blue-800',
+                'success': 'bg-green-50 border border-green-200 text-green-800',
+                'warning': 'bg-yellow-50 border border-yellow-200 text-yellow-800',
+                'error': 'bg-red-50 border border-red-200 text-red-800'
+            };
+            return styles[type] || styles.info;
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'info': '<svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>',
+                'success': '<svg class="h-5 w-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>',
+                'warning': '<svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>',
+                'error': '<svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>'
+            };
+            return icons[type] || icons.info;
+        }
+    </script>
+</body>
+</html>

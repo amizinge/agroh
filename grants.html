@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grant Programs - West African Support for Small & Mid-Scale Agro Startups</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --forest-green: #2D5016;
+            --earth-brown: #8B4513;
+            --golden-yellow: #DAA520;
+            --soft-cream: #F5F5DC;
+            --charcoal-gray: #36454F;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--charcoal-gray);
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-accent {
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--earth-brown) 100%);
+        }
+        
+        .btn-primary {
+            background: var(--forest-green);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: var(--earth-brown);
+            transform: translateY(-2px);
+        }
+        
+        .text-primary {
+            color: var(--forest-green);
+        }
+        
+        .text-secondary {
+            color: var(--earth-brown);
+        }
+        
+        .bg-accent {
+            background-color: var(--golden-yellow);
+        }
+        
+        .grant-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .grant-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(45, 80, 22, 0.15);
+            border-color: var(--forest-green);
+        }
+        
+        .grant-card.selected {
+            border-color: var(--golden-yellow);
+            background: linear-gradient(135deg, #fef3c7 0%, white 100%);
+        }
+        
+        .filter-btn {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .filter-btn.active {
+            background: var(--forest-green);
+            color: white;
+            border-color: var(--forest-green);
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--forest-green);
+            transform: translateY(-2px);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .calculator-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .range-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 3px;
+            background: #e5e7eb;
+            outline: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--forest-green);
+            cursor: pointer;
+        }
+        
+        .range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--forest-green);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .table-header {
+            background: var(--forest-green);
+            color: white;
+        }
+        
+        .table-row:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        .eligibility-checker {
+            background: linear-gradient(135deg, #fef3c7 0%, #fff 100%);
+            border: 2px solid var(--golden-yellow);
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-display text-2xl font-bold text-primary">
+                        WASAMSAS
+                    </div>
+                    <div class="ml-2 text-sm text-gray-600">
+                        West African Support for Agro Startups
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors">Home</a>
+                    <a href="grants.html" class="text-primary font-semibold">Grants</a>
+                    <a href="#about" class="text-gray-700 hover:text-primary font-medium transition-colors">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary font-medium transition-colors">Contact</a>
+                    <div class="flex space-x-4">
+                        <a href="login.html" class="btn-primary px-4 py-2 rounded-lg font-accent font-semibold">Login</a>
+                        <a href="signup.html" class="border-2 border-primary text-primary px-4 py-2 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all">Sign Up</a>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-primary">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-24 pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-white">
+                <h1 class="font-display text-4xl lg:text-6xl font-bold mb-6">
+                    Agricultural Grant Programs
+                </h1>
+                <p class="text-xl lg:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
+                    Discover comprehensive funding opportunities designed specifically for West African agricultural entrepreneurs. 
+                    From livestock farming to modern processing facilities, we have the right grant for your needs.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button id="quick-finder-btn" class="bg-accent text-gray-900 px-8 py-4 rounded-lg font-accent font-semibold text-lg hover:bg-yellow-400 transition-all transform hover:scale-105">
+                        Quick Grant Finder
+                    </button>
+                    <button id="calculator-btn" class="border-2 border-white text-white px-8 py-4 rounded-lg font-accent font-semibold text-lg hover:bg-white hover:text-gray-900 transition-all">
+                        Funding Calculator
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grant Filters -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="font-display text-3xl font-bold text-primary mb-4">Find Your Perfect Grant</h2>
+                <p class="text-xl text-gray-600">Filter grants by type, funding amount, and eligibility criteria</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-3 rounded-lg font-semibold" data-filter="all">
+                    All Grants
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-lg font-semibold bg-gray-100 text-gray-700" data-filter="livestock">
+                    Livestock
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-lg font-semibold bg-gray-100 text-gray-700" data-filter="crops">
+                    Crop Cultivation
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-lg font-semibold bg-gray-100 text-gray-700" data-filter="fish">
+                    Fish Farming
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-lg font-semibold bg-gray-100 text-gray-700" data-filter="processing">
+                    Agro-processing
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-lg font-semibold bg-gray-100 text-gray-700" data-filter="piggery">
+                    Piggery
+                </button>
+                <button class="filter-btn px-6 py-3 rounded-lg font-semibold bg-gray-100 text-gray-700" data-filter="integrated">
+                    Integrated
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grant Cards Grid -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="grants-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Livestock Grant -->
+                <div class="grant-card p-6 fade-in" data-category="livestock">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-primary">Livestock Farming Grant</h3>
+                            <span class="text-sm text-gray-500">Up to $50,000 funding</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Comprehensive support for cattle, poultry, and small ruminant farming operations including equipment, 
+                        infrastructure, veterinary services, and feed management systems.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Funding Range</span>
+                            <span class="font-semibold text-primary">$10,000 - $50,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Processing Time</span>
+                            <span class="font-semibold">30-45 days</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Success Rate</span>
+                            <span class="font-semibold text-green-600">78%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Application Fee</span>
+                            <span class="font-semibold">$50</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full btn-primary py-3 rounded-lg font-accent font-semibold" onclick="selectGrant('livestock')">
+                            Select This Grant
+                        </button>
+                        <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all" onclick="viewDetails('livestock')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Crop Cultivation Grant -->
+                <div class="grant-card p-6 fade-in" data-category="crops">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-8 h-8 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-primary">Crop Cultivation Grant</h3>
+                            <span class="text-sm text-gray-500">Up to $75,000 funding</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Support for rice, maize, cassava, and vegetable farming with modern equipment, quality seeds, 
+                        irrigation systems, and technical assistance for sustainable crop production.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Funding Range</span>
+                            <span class="font-semibold text-primary">$15,000 - $75,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Processing Time</span>
+                            <span class="font-semibold">25-40 days</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Success Rate</span>
+                            <span class="font-semibold text-green-600">82%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Application Fee</span>
+                            <span class="font-semibold">$75</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full btn-primary py-3 rounded-lg font-accent font-semibold" onclick="selectGrant('crops')">
+                            Select This Grant
+                        </button>
+                        <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all" onclick="viewDetails('crops')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Fish Farming Grant -->
+                <div class="grant-card p-6 fade-in" data-category="fish">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-primary">Fish Farming Grant</h3>
+                            <span class="text-sm text-gray-500">Up to $60,000 funding</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Specialized funding for tilapia and catfish farming including pond construction, aeration systems, 
+                        feed management, and water quality monitoring equipment.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Funding Range</span>
+                            <span class="font-semibold text-primary">$20,000 - $60,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Processing Time</span>
+                            <span class="font-semibold">35-50 days</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Success Rate</span>
+                            <span class="font-semibold text-green-600">71%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Application Fee</span>
+                            <span class="font-semibold">$60</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full btn-primary py-3 rounded-lg font-accent font-semibold" onclick="selectGrant('fish')">
+                            Select This Grant
+                        </button>
+                        <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all" onclick="viewDetails('fish')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Piggery Grant -->
+                <div class="grant-card p-6 fade-in" data-category="piggery">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-8 h-8 text-pink-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-primary">Piggery & Small Ruminants Grant</h3>
+                            <span class="text-sm text-gray-500">Up to $40,000 funding</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Comprehensive support for pig farming and small ruminant operations including housing construction, 
+                        breeding stock, feeding systems, and veterinary care.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Funding Range</span>
+                            <span class="font-semibold text-primary">$15,000 - $40,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Processing Time</span>
+                            <span class="font-semibold">30-45 days</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Success Rate</span>
+                            <span class="font-semibold text-green-600">75%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Application Fee</span>
+                            <span class="font-semibold">$40</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full btn-primary py-3 rounded-lg font-accent font-semibold" onclick="selectGrant('piggery')">
+                            Select This Grant
+                        </button>
+                        <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all" onclick="viewDetails('piggery')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Agro-processing Grant -->
+                <div class="grant-card p-6 fade-in" data-category="processing">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-primary">Agro-processing Grant</h3>
+                            <span class="text-sm text-gray-500">Up to $100,000 funding</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Funding for value addition facilities including processing equipment, packaging systems, 
+                        quality control infrastructure, and product development for market expansion.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Funding Range</span>
+                            <span class="font-semibold text-primary">$30,000 - $100,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Processing Time</span>
+                            <span class="font-semibold">45-60 days</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Success Rate</span>
+                            <span class="font-semibold text-green-600">65%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Application Fee</span>
+                            <span class="font-semibold">$100</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full btn-primary py-3 rounded-lg font-accent font-semibold" onclick="selectGrant('processing')">
+                            Select This Grant
+                        </button>
+                        <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all" onclick="viewDetails('processing')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mixed Farming Grant -->
+                <div class="grant-card p-6 fade-in" data-category="integrated">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-primary">Integrated Farming Grant</h3>
+                            <span class="text-sm text-gray-500">Up to $120,000 funding</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Support for diversified farming operations combining crops, livestock, and fish farming 
+                        with comprehensive funding for integrated systems and sustainable practices.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Funding Range</span>
+                            <span class="font-semibold text-primary">$40,000 - $120,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Processing Time</span>
+                            <span class="font-semibold">50-70 days</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Success Rate</span>
+                            <span class="font-semibold text-green-600">58%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Application Fee</span>
+                            <span class="font-semibold">$120</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full btn-primary py-3 rounded-lg font-accent font-semibold" onclick="selectGrant('integrated')">
+                            Select This Grant
+                        </button>
+                        <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all" onclick="viewDetails('integrated')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Poultry Grant -->
+                <div class="grant-card p-6 fade-in" data-category="livestock">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-8 h-8 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-primary">Poultry Farming Grant</h3>
+                            <span class="text-sm text-gray-500">Up to $45,000 funding</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Specialized funding for chicken, turkey, and duck farming operations including housing, 
+                        automated feeding systems, egg collection, and biosecurity measures.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Funding Range</span>
+                            <span class="font-semibold text-primary">$15,000 - $45,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Processing Time</span>
+                            <span class="font-semibold">25-35 days</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Success Rate</span>
+                            <span class="font-semibold text-green-600">80%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Application Fee</span>
+                            <span class="font-semibold">$45</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full btn-primary py-3 rounded-lg font-accent font-semibold" onclick="selectGrant('poultry')">
+                            Select This Grant
+                        </button>
+                        <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all" onclick="viewDetails('poultry')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Organic Farming Grant -->
+                <div class="grant-card p-6 fade-in" data-category="crops">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                            <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-primary">Organic Farming Grant</h3>
+                            <span class="text-sm text-gray-500">Up to $35,000 funding</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">
+                        Support for certified organic farming practices including soil management, natural pest control, 
+                        organic certification costs, and sustainable farming methods.
+                    </p>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Funding Range</span>
+                            <span class="font-semibold text-primary">$10,000 - $35,000</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Processing Time</span>
+                            <span class="font-semibold">40-55 days</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Success Rate</span>
+                            <span class="font-semibold text-green-600">68%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500">Application Fee</span>
+                            <span class="font-semibold">$35</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button class="w-full btn-primary py-3 rounded-lg font-accent font-semibold" onclick="selectGrant('organic')">
+                            Select This Grant
+                        </button>
+                        <button class="w-full border-2 border-primary text-primary py-3 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all" onclick="viewDetails('organic')">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Checker -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="eligibility-checker rounded-2xl p-8 fade-in">
+                <div class="text-center mb-8">
+                    <h2 class="font-display text-3xl font-bold text-primary mb-4">Check Your Eligibility</h2>
+                    <p class="text-lg text-gray-700">Answer a few questions to see which grants you qualify for</p>
+                </div>
+                
+                <div id="eligibility-quiz" class="space-y-6">
+                    <div class="quiz-question" data-question="1">
+                        <h3 class="font-semibold text-gray-900 mb-4">What is your primary farming interest?</h3>
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="livestock">
+                                <div class="font-medium">Livestock Farming</div>
+                                <div class="text-sm text-gray-600">Cattle, poultry, small ruminants</div>
+                            </button>
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="crops">
+                                <div class="font-medium">Crop Cultivation</div>
+                                <div class="text-sm text-gray-600">Rice, maize, vegetables</div>
+                            </button>
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="fish">
+                                <div class="font-medium">Fish Farming</div>
+                                <div class="text-sm text-gray-600">Tilapia, catfish production</div>
+                            </button>
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="processing">
+                                <div class="font-medium">Agro-processing</div>
+                                <div class="text-sm text-gray-600">Value addition, processing</div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question hidden" data-question="2">
+                        <h3 class="font-semibold text-gray-900 mb-4">How many years of farming experience do you have?</h3>
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="beginner">
+                                <div class="font-medium">0-2 years</div>
+                                <div class="text-sm text-gray-600">Just starting out</div>
+                            </button>
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="intermediate">
+                                <div class="font-medium">3-7 years</div>
+                                <div class="text-sm text-gray-600">Some experience</div>
+                            </button>
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="experienced">
+                                <div class="font-medium">8-15 years</div>
+                                <div class="text-sm text-gray-600">Experienced farmer</div>
+                            </button>
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="expert">
+                                <div class="font-medium">15+ years</div>
+                                <div class="text-sm text-gray-600">Expert level</div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="quiz-question hidden" data-question="3">
+                        <h3 class="font-semibold text-gray-900 mb-4">What is your current farm size?</h3>
+                        <div class="grid md:grid-cols-2 gap-3">
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="small">
+                                <div class="font-medium">Less than 5 hectares</div>
+                                <div class="text-sm text-gray-600">Small scale</div>
+                            </button>
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="medium">
+                                <div class="font-medium">5-20 hectares</div>
+                                <div class="text-sm text-gray-600">Medium scale</div>
+                            </button>
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="large">
+                                <div class="font-medium">20-50 hectares</div>
+                                <div class="text-sm text-gray-600">Large scale</div>
+                            </button>
+                            <button class="quiz-option p-4 border-2 border-gray-200 rounded-lg hover:border-primary transition-colors text-left" data-value="commercial">
+                                <div class="font-medium">50+ hectares</div>
+                                <div class="text-sm text-gray-600">Commercial scale</div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="quiz-results" class="hidden">
+                        <div class="text-center">
+                            <h3 class="font-display text-2xl font-bold text-primary mb-4">Your Eligibility Results</h3>
+                            <div id="eligible-grants" class="space-y-4"></div>
+                            <button id="restart-quiz" class="mt-6 border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all">
+                                Take Quiz Again
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funding Calculator Modal -->
+    <div id="calculator-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden p-4">
+        <div class="calculator-card max-w-2xl w-full max-h-96 overflow-y-auto p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-display text-2xl font-bold text-primary">Grant Funding Calculator</h3>
+                <button onclick="closeCalculator()" class="text-gray-400 hover:text-gray-600">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Farm Size (Hectares)</label>
+                    <input 
+                        type="range" 
+                        id="farm-size" 
+                        min="1" 
+                        max="100" 
+                        value="10" 
+                        class="range-slider w-full"
+                        oninput="updateCalculation()"
+                    >
+                    <div class="flex justify-between text-sm text-gray-500 mt-1">
+                        <span>1 ha</span>
+                        <span id="size-display">10 ha</span>
+                        <span>100 ha</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Farming Type</label>
+                    <select id="farming-type" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" onchange="updateCalculation()">
+                        <option value="crops">Crop Cultivation</option>
+                        <option value="livestock">Livestock Farming</option>
+                        <option value="fish">Fish Farming</option>
+                        <option value="piggery">Piggery</option>
+                        <option value="poultry">Poultry</option>
+                        <option value="processing">Agro-processing</option>
+                        <option value="integrated">Integrated Farming</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Experience Level</label>
+                    <select id="experience-level" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" onchange="updateCalculation()">
+                        <option value="beginner">Beginner (0-2 years)</option>
+                        <option value="intermediate">Intermediate (3-7 years)</option>
+                        <option value="experienced">Experienced (8-15 years)</option>
+                        <option value="expert">Expert (15+ years)</option>
+                    </select>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h4 class="font-semibold text-gray-900 mb-4">Estimated Funding Range</h4>
+                    <div class="text-center">
+                        <div class="text-4xl font-bold text-primary mb-2" id="funding-amount">$25,000</div>
+                        <div class="text-sm text-gray-600" id="funding-range">$15,000 - $35,000</div>
+                    </div>
+                    
+                    <div class="mt-6 space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Base Funding</span>
+                            <span class="text-sm font-medium" id="base-funding">$20,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Size Bonus</span>
+                            <span class="text-sm font-medium" id="size-bonus">+$3,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm text-gray-600">Experience Bonus</span>
+                            <span class="text-sm font-medium" id="experience-bonus">+$2,000</span>
+                        </div>
+                        <hr>
+                        <div class="flex justify-between font-semibold">
+                            <span>Total Estimated</span>
+                            <span id="total-estimated">$25,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="w-full btn-primary py-3 rounded-lg font-accent font-semibold" onclick="applyWithCalculation()">
+                    Apply for This Amount
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="font-display text-2xl font-bold text-yellow-300 mb-4">WASAMSAS</div>
+                <p class="text-gray-400 mb-4">
+                    West African Support for Small and Mid-Scale Agro Startups
+                </p>
+                <p class="text-gray-400">
+                    © 2024 West African Support for Small and Mid-Scale Agro Startups. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let quizAnswers = {};
+        let currentQuizQuestion = 1;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeGrantsPage();
+        });
+
+        function initializeGrantsPage() {
+            initializeAnimations();
+            initializeFilters();
+            initializeQuiz();
+            initializeCalculator();
+        }
+
+        function initializeAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function initializeFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const grantCards = document.querySelectorAll('.grant-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                        btn.classList.add('bg-gray-100', 'text-gray-700');
+                    });
+                    
+                    this.classList.add('active');
+                    this.classList.remove('bg-gray-100', 'text-gray-700');
+                    
+                    // Filter cards
+                    grantCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        
+                        if (filter === 'all' || category === filter) {
+                            card.style.display = 'block';
+                            anime({
+                                targets: card,
+                                opacity: [0, 1],
+                                translateY: [20, 0],
+                                duration: 300,
+                                delay: Math.random() * 200,
+                                easing: 'easeOutQuad'
+                            });
+                        } else {
+                            anime({
+                                targets: card,
+                                opacity: [1, 0],
+                                translateY: [0, -20],
+                                duration: 200,
+                                easing: 'easeInQuad',
+                                complete: () => {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+        }
+
+        function initializeQuiz() {
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const question = this.closest('.quiz-question');
+                    const questionNumber = question.getAttribute('data-question');
+                    const value = this.getAttribute('data-value');
+                    
+                    // Store answer
+                    quizAnswers[questionNumber] = value;
+                    
+                    // Update UI
+                    question.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('border-primary', 'bg-primary', 'text-white');
+                        opt.classList.add('border-gray-200');
+                    });
+                    
+                    this.classList.remove('border-gray-200');
+                    this.classList.add('border-primary', 'bg-primary', 'text-white');
+                    
+                    // Move to next question after delay
+                    setTimeout(() => {
+                        nextQuizQuestion();
+                    }, 500);
+                });
+            });
+            
+            document.getElementById('restart-quiz').addEventListener('click', restartQuiz);
+        }
+
+        function nextQuizQuestion() {
+            const currentQuestion = document.querySelector(`[data-question="${currentQuizQuestion}"]`);
+            const nextQuestion = document.querySelector(`[data-question="${currentQuizQuestion + 1}"]`);
+            
+            if (nextQuestion) {
+                currentQuestion.classList.add('hidden');
+                nextQuestion.classList.remove('hidden');
+                currentQuizQuestion++;
+                
+                anime({
+                    targets: nextQuestion,
+                    translateX: [50, 0],
+                    opacity: [0, 1],
+                    duration: 500,
+                    easing: 'easeOutQuad'
+                });
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            const currentQuestion = document.querySelector(`[data-question="${currentQuizQuestion}"]`);
+            const resultsDiv = document.getElementById('quiz-results');
+            const eligibleGrantsDiv = document.getElementById('eligible-grants');
+            
+            currentQuestion.classList.add('hidden');
+            resultsDiv.classList.remove('hidden');
+            
+            // Calculate eligible grants based on answers
+            const eligibleGrants = calculateEligibleGrants(quizAnswers);
+            
+            eligibleGrantsDiv.innerHTML = eligibleGrants.map(grant => `
+                <div class="bg-white rounded-lg p-4 border-2 border-green-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="font-semibold text-gray-900">${grant.name}</h4>
+                        <span class="text-primary font-bold">${grant.amount}</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-3">${grant.description}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-gray-500">Match: ${grant.match}%</span>
+                        <button class="btn-primary px-4 py-2 rounded text-sm" onclick="selectGrant('${grant.id}')">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            anime({
+                targets: resultsDiv,
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        function calculateEligibleGrants(answers) {
+            const grants = [
+                { id: 'livestock', name: 'Livestock Farming Grant', amount: '$10K - $50K', description: 'Perfect for livestock operations', match: 95 },
+                { id: 'crops', name: 'Crop Cultivation Grant', amount: '$15K - $75K', description: 'Ideal for crop farmers', match: 88 },
+                { id: 'fish', name: 'Fish Farming Grant', amount: '$20K - $60K', description: 'Great for aquaculture', match: 82 },
+                { id: 'processing', name: 'Agro-processing Grant', amount: '$30K - $100K', description: 'Value addition support', match: 75 }
+            ];
+            
+            // Filter based on answers (simplified logic)
+            return grants.slice(0, 3); // Return top 3 matches
+        }
+
+        function restartQuiz() {
+            currentQuizQuestion = 1;
+            quizAnswers = {};
+            
+            document.querySelectorAll('.quiz-question').forEach((question, index) => {
+                if (index === 0) {
+                    question.classList.remove('hidden');
+                } else {
+                    question.classList.add('hidden');
+                }
+                
+                // Reset options
+                question.querySelectorAll('.quiz-option').forEach(option => {
+                    option.classList.remove('border-primary', 'bg-primary', 'text-white');
+                    option.classList.add('border-gray-200');
+                });
+            });
+            
+            document.getElementById('quiz-results').classList.add('hidden');
+        }
+
+        function initializeCalculator() {
+            document.getElementById('calculator-btn').addEventListener('click', openCalculator);
+            document.getElementById('quick-finder-btn').addEventListener('click', openCalculator);
+        }
+
+        function openCalculator() {
+            document.getElementById('calculator-modal').classList.remove('hidden');
+            updateCalculation();
+        }
+
+        function closeCalculator() {
+            document.getElementById('calculator-modal').classList.add('hidden');
+        }
+
+        function updateCalculation() {
+            const farmSize = document.getElementById('farm-size').value;
+            const farmingType = document.getElementById('farming-type').value;
+            const experienceLevel = document.getElementById('experience-level').value;
+            
+            // Update size display
+            document.getElementById('size-display').textContent = `${farmSize} ha`;
+            
+            // Calculate funding
+            const baseFunding = getBaseFunding(farmingType);
+            const sizeBonus = getSizeBonus(farmSize);
+            const experienceBonus = getExperienceBonus(experienceLevel);
+            const totalEstimated = baseFunding + sizeBonus + experienceBonus;
+            
+            // Update UI
+            document.getElementById('base-funding').textContent = `$${baseFunding.toLocaleString()}`;
+            document.getElementById('size-bonus').textContent = `+$${sizeBonus.toLocaleString()}`;
+            document.getElementById('experience-bonus').textContent = `+$${experienceBonus.toLocaleString()}`;
+            document.getElementById('total-estimated').textContent = `$${totalEstimated.toLocaleString()}`;
+            document.getElementById('funding-amount').textContent = `$${totalEstimated.toLocaleString()}`;
+            
+            // Update range (±20%)
+            const minRange = Math.round(totalEstimated * 0.8);
+            const maxRange = Math.round(totalEstimated * 1.2);
+            document.getElementById('funding-range').textContent = `$${minRange.toLocaleString()} - $${maxRange.toLocaleString()}`;
+        }
+
+        function getBaseFunding(farmingType) {
+            const baseAmounts = {
+                'crops': 20000,
+                'livestock': 25000,
+                'fish': 30000,
+                'piggery': 18000,
+                'poultry': 22000,
+                'processing': 40000,
+                'integrated': 50000
+            };
+            return baseAmounts[farmingType] || 20000;
+        }
+
+        function getSizeBonus(farmSize) {
+            if (farmSize < 5) return 0;
+            if (farmSize < 20) return 5000;
+            if (farmSize < 50) return 10000;
+            return 15000;
+        }
+
+        function getExperienceBonus(experienceLevel) {
+            const bonuses = {
+                'beginner': 0,
+                'intermediate': 3000,
+                'experienced': 8000,
+                'expert': 12000
+            };
+            return bonuses[experienceLevel] || 0;
+        }
+
+        function applyWithCalculation() {
+            const fundingAmount = document.getElementById('total-estimated').textContent;
+            const farmingType = document.getElementById('farming-type').value;
+            
+            closeCalculator();
+            showNotification(`Selected grant with estimated funding of ${fundingAmount}`, 'success');
+            
+            // Store selection and redirect
+            sessionStorage.setItem('selectedGrantType', farmingType);
+            sessionStorage.setItem('estimatedFunding', fundingAmount);
+            
+            setTimeout(() => {
+                window.location.href = 'signup.html';
+            }, 2000);
+        }
+
+        function selectGrant(grantType) {
+            // Store selection
+            sessionStorage.setItem('selectedGrantType', grantType);
+            
+            // Show confirmation
+            showNotification(`Selected ${formatGrantType(grantType)} grant. Redirecting to application...`, 'success');
+            
+            // Animate selection
+            const selectedCard = document.querySelector(`[onclick="selectGrant('${grantType}')"]`).closest('.grant-card');
+            selectedCard.classList.add('selected');
+            
+            setTimeout(() => {
+                window.location.href = 'signup.html';
+            }, 2000);
+        }
+
+        function viewDetails(grantType) {
+            showNotification(`Detailed information for ${formatGrantType(grantType)} grant coming soon!`, 'info');
+        }
+
+        function formatGrantType(type) {
+            const types = {
+                'livestock': 'Livestock Farming',
+                'crops': 'Crop Cultivation',
+                'fish': 'Fish Farming',
+                'piggery': 'Piggery & Small Ruminants',
+                'processing': 'Agro-processing',
+                'integrated': 'Integrated Farming',
+                'poultry': 'Poultry Farming',
+                'organic': 'Organic Farming'
+            };
+            return types[type] || type;
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${getNotificationStyles(type)}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        ${getNotificationIcon(type)}
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                    <div class="ml-auto pl-3">
+                        <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+            
+            anime({
+                targets: notification,
+                translateX: [300, 0],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        function getNotificationStyles(type) {
+            const styles = {
+                'info': 'bg-blue-50 border border-blue-200 text-blue-800',
+                'success': 'bg-green-50 border border-green-200 text-green-800',
+                'warning': 'bg-yellow-50 border border-yellow-200 text-yellow-800',
+                'error': 'bg-red-50 border border-red-200 text-red-800'
+            };
+            return styles[type] || styles.info;
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'info': '<svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>',
+                'success': '<svg class="h-5 w-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>',
+                'warning': '<svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>',
+                'error': '<svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>'
+            };
+            return icons[type] || icons.info;
+        }
+    </script>
+</body>
+</html>

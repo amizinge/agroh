@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Processing - West African Support for Small & Mid-Scale Agro Startups</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+    <style>
+        :root {
+            --forest-green: #2D5016;
+            --earth-brown: #8B4513;
+            --golden-yellow: #DAA520;
+            --soft-cream: #F5F5DC;
+            --charcoal-gray: #36454F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--charcoal-gray);
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-accent {
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--earth-brown) 100%);
+        }
+
+        .btn-primary {
+            background: var(--forest-green);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--earth-brown);
+            transform: translateY(-2px);
+        }
+
+        .text-primary {
+            color: var(--forest-green);
+        }
+
+        .text-secondary {
+            color: var(--earth-brown);
+        }
+
+        .bg-accent {
+            background-color: var(--golden-yellow);
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .payment-method {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .payment-method:hover {
+            border-color: var(--forest-green);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 80, 22, 0.15);
+        }
+
+        .payment-method.selected {
+            border-color: var(--golden-yellow);
+            background: linear-gradient(135deg, #fef3c7 0%, white 100%);
+        }
+
+        .form-input {
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 80, 22, 0.15);
+        }
+
+        .security-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .progress-step::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        .progress-step:last-child::after {
+            display: none;
+        }
+
+        .progress-step.completed::after {
+            background: var(--golden-yellow);
+        }
+
+        .progress-step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #6b7280;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-step.completed .progress-step-number {
+            background: var(--golden-yellow);
+            color: white;
+        }
+
+        .progress-step.active .progress-step-number {
+            background: var(--forest-green);
+            color: white;
+        }
+
+        .progress-step-label {
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .progress-step.completed .progress-step-label,
+        .progress-step.active .progress-step-label {
+            color: var(--forest-green);
+            font-weight: 600;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-display text-2xl font-bold text-primary">
+                        WASAMSAS
+                    </div>
+                    <div class="ml-2 text-sm text-gray-600">
+                        West African Support for Agro Startups
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="dashboard.html"
+                        class="text-gray-700 hover:text-primary font-medium transition-colors">Dashboard</a>
+                    <div class="security-badge">
+                        <svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        Secure Payment
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen flex items-center justify-center pt-16 pb-8 px-4">
+        <div class="max-w-4xl w-full">
+            <!-- Progress Steps -->
+            <div class="mb-8 fade-in">
+                <div class="progress-steps">
+                    <div class="progress-step completed">
+                        <div class="progress-step-number">1</div>
+                        <div class="progress-step-label">Application</div>
+                    </div>
+                    <div class="progress-step completed">
+                        <div class="progress-step-number">2</div>
+                        <div class="progress-step-label">Review</div>
+                    </div>
+                    <div class="progress-step active">
+                        <div class="progress-step-number">3</div>
+                        <div class="progress-step-label">Payment</div>
+                    </div>
+                    <div class="progress-step">
+                        <div class="progress-step-number">4</div>
+                        <div class="progress-step-label">Processing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Payment Form -->
+                <div class="lg:col-span-2">
+                    <div class="payment-card p-8 fade-in">
+                        <div class="text-center mb-8">
+                            <h1 class="font-display text-3xl font-bold text-primary mb-2">Application Fee Payment</h1>
+                            <p class="text-gray-600">Complete your grant application by paying the processing fee</p>
+                        </div>
+
+                        <!-- Grant Summary -->
+                        <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                            <h3 class="font-semibold text-gray-900 mb-4">Application Summary</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Grant Type:</span>
+                                    <span class="font-semibold" id="grant-type">Rice Cultivation Grant</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Payment ID (Narration):</span>
+                                    <span class="font-semibold text-primary" id="payment-id">Loading...</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Farm Size:</span>
+                                    <span class="font-semibold" id="farm-size">25 hectares</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Location:</span>
+                                    <span class="font-semibold" id="location">Northern Ghana</span>
+                                </div>
+                                <hr class="my-4">
+                                <div class="flex justify-between text-lg font-bold">
+                                    <span class="text-primary">Processing Fee:</span>
+                                    <span class="text-primary" id="processing-fee">$75.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Methods -->
+                        <div class="mb-8">
+                            <h3 class="font-semibold text-gray-900 mb-4">Select Payment Method</h3>
+
+                            <div class="grid md:grid-cols-2 gap-4 mb-6">
+                                <div class="payment-method selected" data-method="mobile-money">
+                                    <div class="flex items-center">
+                                        <div
+                                            class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                                <path
+                                                    d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Mobile Money</div>
+                                            <div class="text-sm text-gray-600">MTN, Vodafone, AirtelTigo</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="payment-method" data-method="bank-transfer">
+                                    <div class="flex items-center">
+                                        <div
+                                            class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z" />
+                                                <path fill-rule="evenodd"
+                                                    d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Bank Transfer</div>
+                                            <div class="text-sm text-gray-600">Direct bank payment</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="payment-method" data-method="card">
+                                    <div class="flex items-center">
+                                        <div
+                                            class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-purple-600" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z" />
+                                                <path fill-rule="evenodd"
+                                                    d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Credit/Debit Card</div>
+                                            <div class="text-sm text-gray-600">Visa, Mastercard</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="payment-method" data-method="crypto">
+                                    <div class="flex items-center">
+                                        <div
+                                            class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
+                                            <svg class="w-6 h-6 text-orange-600" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd"
+                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                                    clip-rule="evenodd" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold">Cryptocurrency</div>
+                                            <div class="text-sm text-gray-600">Bitcoin, USDT</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mobile Money Form -->
+                        <div id="mobile-money-form" class="payment-form">
+                            <h4 class="font-semibold text-gray-900 mb-4">Mobile Money Details</h4>
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Network Provider</label>
+                                    <select
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                        <option value="">Select Network</option>
+                                        <option value="mtn">MTN Mobile Money</option>
+                                        <option value="vodafone">Vodafone Cash</option>
+                                        <option value="airtel">AirtelTigo Money</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                    <input type="tel"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="+233 XX XXX XXXX">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Form -->
+                        <div id="bank-transfer-form" class="payment-form hidden">
+                            <h4 class="font-semibold text-gray-900 mb-4">Bank Transfer Details</h4>
+                            <div class="space-y-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Bank Name</label>
+                                    <select
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                        <option value="">Select Bank</option>
+                                        <option value="ecobank">Ecobank Ghana</option>
+                                        <option value="absa">Absa Bank Ghana</option>
+                                        <option value="stanbic">Stanbic Bank</option>
+                                        <option value="standard-chartered">Standard Chartered</option>
+                                        <option value="barclays">Barclays Bank</option>
+                                        <option value="zenith">Zenith Bank</option>
+                                        <option value="fidelity">Fidelity Bank</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Account Number</label>
+                                    <input type="text"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Enter account number">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Account Holder
+                                        Name</label>
+                                    <input type="text"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Full name as on bank account">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Form -->
+                        <div id="card-form" class="payment-form hidden">
+                            <h4 class="font-semibold text-gray-900 mb-4">Card Details</h4>
+                            <div class="space-y-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Card Number</label>
+                                    <input type="text"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="1234 5678 9012 3456">
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Expiry Date</label>
+                                        <input type="text"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="MM/YY">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">CVV</label>
+                                        <input type="text"
+                                            class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                            placeholder="123">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Cardholder Name</label>
+                                    <input type="text"
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Name as it appears on card">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Crypto Form -->
+                        <div id="crypto-form" class="payment-form hidden">
+                            <h4 class="font-semibold text-gray-900 mb-4">Cryptocurrency Payment</h4>
+                            <div class="space-y-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Cryptocurrency</label>
+                                    <select
+                                        class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                        <option value="">Select Currency</option>
+                                        <option value="bitcoin">Bitcoin (BTC)</option>
+                                        <option value="usdt">Tether (USDT)</option>
+                                        <option value="ethereum">Ethereum (ETH)</option>
+                                        <option value="bnb">Binance Coin (BNB)</option>
+                                    </select>
+                                </div>
+                                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                    <div class="flex items-start">
+                                        <svg class="h-5 w-5 text-yellow-400 mt-0.5 mr-2" fill="currentColor"
+                                            viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd"
+                                                d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                        <div>
+                                            <h4 class="text-sm font-medium text-yellow-800">Important Notice</h4>
+                                            <p class="text-sm text-yellow-700 mt-1">Please ensure you send the exact
+                                                amount to the wallet address provided. Payments must be made within 15
+                                                minutes.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="mb-8">
+                            <label class="flex items-start">
+                                <input type="checkbox"
+                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-1">
+                                <span class="ml-2 text-sm text-gray-700">
+                                    I agree to the <a href="#" class="text-primary hover:text-secondary">Terms of
+                                        Service</a> and <a href="#" class="text-primary hover:text-secondary">Payment
+                                        Policy</a>.
+                                    I understand that this processing fee is non-refundable.
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- Pay Button -->
+                        <button id="pay-button"
+                            class="w-full btn-primary py-4 rounded-lg font-accent font-semibold text-lg hover:shadow-lg transition-all"
+                            onclick="processPayment()">
+                            Pay $75.00 Processing Fee
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="lg:col-span-1">
+                    <div class="payment-card p-6 fade-in">
+                        <h3 class="font-display text-xl font-bold text-primary mb-6">Payment Summary</h3>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Processing Fee</span>
+                                <span class="font-semibold">$75.00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Service Charge</span>
+                                <span class="font-semibold">$2.50</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Tax (VAT)</span>
+                                <span class="font-semibold">$3.88</span>
+                            </div>
+                            <hr>
+                            <div class="flex justify-between text-lg font-bold">
+                                <span class="text-primary">Total Amount</span>
+                                <span class="text-primary">$81.38</span>
+                            </div>
+                        </div>
+
+                        <!-- Payment Security -->
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                            <div class="flex items-center mb-2">
+                                <svg class="h-5 w-5 text-green-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <h4 class="font-semibold text-green-800">Secure Payment</h4>
+                            </div>
+                            <p class="text-sm text-green-700">
+                                Your payment information is encrypted and secure. We use industry-standard security
+                                measures to protect your data.
+                            </p>
+                        </div>
+
+                        <!-- Support -->
+                        <div class="text-center">
+                            <p class="text-sm text-gray-600 mb-2">Need help with payment?</p>
+                            <a href="#contact" class="text-primary hover:text-secondary font-semibold text-sm">
+                                Contact Support
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Payment Help -->
+                    <div class="payment-card p-6 mt-6 fade-in">
+                        <h4 class="font-semibold text-gray-900 mb-4">Payment Help</h4>
+
+                        <div class="space-y-3 text-sm text-gray-600">
+                            <div class="flex items-start">
+                                <svg class="h-4 w-4 text-primary mr-2 mt-0.5 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <span>Processing fee covers administrative costs and is non-refundable</span>
+                            </div>
+
+                            <div class="flex items-start">
+                                <svg class="h-4 w-4 text-primary mr-2 mt-0.5 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <span>Payment confirmation will be sent via SMS and email</span>
+                            </div>
+
+                            <div class="flex items-start">
+                                <svg class="h-4 w-4 text-primary mr-2 mt-0.5 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <span>Application processing begins after successful payment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">
+                © 2024 West African Support for Small and Mid-Scale Agro Startups. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 text-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <p class="text-gray-700">Processing payment...</p>
+            <p class="text-sm text-gray-500 mt-2">Please do not close this window</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedPaymentMethod = 'mobile-money';
+
+        document.addEventListener('DOMContentLoaded', function () {
+            initializePaymentPage();
+        });
+
+        function initializePaymentPage() {
+            initializeAnimations();
+            initializePaymentMethods();
+            loadApplicationData();
+        }
+
+        function initializeAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function initializePaymentMethods() {
+            const paymentMethods = document.querySelectorAll('.payment-method');
+
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function () {
+                    // Remove selection from all methods
+                    paymentMethods.forEach(m => {
+                        m.classList.remove('selected');
+                    });
+
+                    // Hide all forms
+                    document.querySelectorAll('.payment-form').forEach(form => {
+                        form.classList.add('hidden');
+                    });
+
+                    // Select this method
+                    this.classList.add('selected');
+                    selectedPaymentMethod = this.getAttribute('data-method');
+
+                    // Show corresponding form
+                    const formId = selectedPaymentMethod + '-form';
+                    const form = document.getElementById(formId);
+                    if (form) {
+                        form.classList.remove('hidden');
+                    }
+
+                    // Update pay button text
+                    updatePayButton();
+                });
+            });
+        }
+
+        function updatePayButton() {
+            const payButton = document.getElementById('pay-button');
+            const methodNames = {
+                'mobile-money': 'Mobile Money',
+                'bank-transfer': 'Bank Transfer',
+                'card': 'Card',
+                'crypto': 'Cryptocurrency'
+            };
+
+            payButton.textContent = `Pay $75.00 via ${methodNames[selectedPaymentMethod]}`;
+        }
+
+        function loadApplicationData() {
+            // Load data from session storage or API
+            const selectedGrant = sessionStorage.getItem('selectedGrantType');
+            const estimatedFunding = sessionStorage.getItem('estimatedFunding');
+
+            if (selectedGrant) {
+                document.getElementById('grant-type').textContent = formatGrantType(selectedGrant);
+            }
+
+            // Mock application data
+            const applicationData = {
+                id: 'RCE-2024-001',
+                farmSize: '25 hectares',
+                location: 'Northern Ghana',
+                fee: '$75.00'
+            };
+
+            // Load user data for Payment ID
+            const sessionData = localStorage.getItem('wasamsas_user');
+            if (sessionData) {
+                const session = JSON.parse(sessionData);
+                if (session.paymentId) {
+                    document.getElementById('payment-id').textContent = session.paymentId;
+                } else {
+                    document.getElementById('payment-id').textContent = 'Not Available';
+                }
+            }
+
+            document.getElementById('farm-size').textContent = applicationData.farmSize;
+            document.getElementById('location').textContent = applicationData.location;
+        }
+
+        function processPayment() {
+            // Validate form
+            const termsCheckbox = document.querySelector('input[type="checkbox"]');
+            if (!termsCheckbox.checked) {
+                showNotification('Please accept the terms and conditions', 'warning');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading-overlay').classList.remove('hidden');
+
+            // Simulate payment processing
+            setTimeout(() => {
+                document.getElementById('loading-overlay').classList.add('hidden');
+
+                // Mock successful payment
+                showNotification('Payment processed successfully! Redirecting to KYC verification...', 'success');
+
+                // Store payment info
+                const paymentInfo = {
+                    method: selectedPaymentMethod,
+                    amount: 81.38,
+                    status: 'completed',
+                    timestamp: new Date().toISOString()
+                };
+
+                localStorage.setItem('payment_info', JSON.stringify(paymentInfo));
+
+                // Redirect to KYC page
+                setTimeout(() => {
+                    window.location.href = 'kyc.html';
+                }, 2000);
+
+            }, 3000);
+        }
+
+        function formatGrantType(type) {
+            const types = {
+                'livestock': 'Livestock Farming',
+                'crops': 'Crop Cultivation',
+                'fish': 'Fish Farming',
+                'piggery': 'Piggery & Small Ruminants',
+                'processing': 'Agro-processing',
+                'integrated': 'Integrated Farming',
+                'poultry': 'Poultry Farming'
+            };
+            return types[type] || type;
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${getNotificationStyles(type)}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        ${getNotificationIcon(type)}
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                    <div class="ml-auto pl-3">
+                        <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+
+            anime({
+                targets: notification,
+                translateX: [300, 0],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        function getNotificationStyles(type) {
+            const styles = {
+                'info': 'bg-blue-50 border border-blue-200 text-blue-800',
+                'success': 'bg-green-50 border border-green-200 text-green-800',
+                'warning': 'bg-yellow-50 border border-yellow-200 text-yellow-800',
+                'error': 'bg-red-50 border border-red-200 text-red-800'
+            };
+            return styles[type] || styles.info;
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'info': '<svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>',
+                'success': '<svg class="h-5 w-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>',
+                'warning': '<svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>',
+                'error': '<svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>'
+            };
+            return icons[type] || icons.info;
+        }
+    </script>
+</body>
+
+</html>

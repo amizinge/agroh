@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - West African Support for Small & Mid-Scale Agro Startups</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="database.js"></script>
+
+    <style>
+        :root {
+            --forest-green: #2D5016;
+            --earth-brown: #8B4513;
+            --golden-yellow: #DAA520;
+            --soft-cream: #F5F5DC;
+            --charcoal-gray: #36454F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--charcoal-gray);
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-accent {
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--earth-brown) 100%);
+        }
+
+        .btn-primary {
+            background: var(--forest-green);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--earth-brown);
+            transform: translateY(-2px);
+        }
+
+        .text-primary {
+            color: var(--forest-green);
+        }
+
+        .text-secondary {
+            color: var(--earth-brown);
+        }
+
+        .bg-accent {
+            background-color: var(--golden-yellow);
+        }
+
+        .form-input {
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 80, 22, 0.15);
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .password-strength {
+            height: 4px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak {
+            background-color: #ef4444;
+        }
+
+        .strength-medium {
+            background-color: #f59e0b;
+        }
+
+        .strength-strong {
+            background-color: #10b981;
+        }
+
+        .social-login {
+            transition: all 0.3s ease;
+        }
+
+        .social-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="font-display text-2xl font-bold text-primary">
+                        WASAMSAS
+                    </div>
+                    <div class="ml-2 text-sm text-gray-600">
+                        West African Support for Agro Startups
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-gray-700 hover:text-primary font-medium transition-colors">Back to
+                        Home</a>
+                    <a href="signup.html"
+                        class="border-2 border-primary text-primary px-4 py-2 rounded-lg font-accent font-semibold hover:bg-primary hover:text-white transition-all">
+                        Sign Up
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen flex items-center justify-center pt-16 pb-8 px-4">
+        <div class="max-w-6xl w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Side - Hero Content -->
+                <div class="fade-in">
+                    <div class="floating-animation">
+                        <div class="text-center lg:text-left mb-8">
+                            <h1 class="font-display text-4xl lg:text-5xl font-bold text-primary mb-6">
+                                Welcome Back to Your
+                                <span class="text-secondary">Agricultural Journey</span>
+                            </h1>
+                            <p class="text-xl text-gray-600 leading-relaxed">
+                                Continue your path to agricultural success. Access your grants, track applications,
+                                and connect with our community of West African farmers and entrepreneurs.
+                            </p>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="grid grid-cols-2 gap-6 mb-8">
+                            <div class="bg-white rounded-lg p-6 shadow-lg text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">2,847</div>
+                                <div class="text-gray-600">Active Farmers</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-6 shadow-lg text-center">
+                                <div class="text-3xl font-bold text-secondary mb-2">$12.5M</div>
+                                <div class="text-gray-600">In Funding</div>
+                            </div>
+                        </div>
+
+                        <!-- Features -->
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Track Your Applications</h3>
+                                    <p class="text-gray-600">Monitor your grant application progress in real-time</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Access Resources</h3>
+                                    <p class="text-gray-600">Get training materials and expert guidance</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Connect with Community</h3>
+                                    <p class="text-gray-600">Network with fellow farmers and mentors</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Login Form -->
+                <div class="fade-in">
+                    <div class="login-card p-8">
+                        <div class="text-center mb-8">
+                            <h2 class="font-display text-3xl font-bold text-primary mb-2">Sign In</h2>
+                            <p class="text-gray-600">Access your agricultural support dashboard</p>
+                        </div>
+
+                        <form id="login-form" class="space-y-6">
+                            <!-- Email/Phone Input -->
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Email Address or Phone Number
+                                </label>
+                                <input type="text" id="login-identifier"
+                                    class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                    placeholder="Enter your email or phone number" required>
+                            </div>
+
+                            <!-- Password Input -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="block text-sm font-medium text-gray-700">
+                                        Password
+                                    </label>
+                                    <a href="#" class="text-sm text-primary hover:text-secondary transition-colors">
+                                        Forgot Password?
+                                    </a>
+                                </div>
+                                <div class="relative">
+                                    <input type="password" id="login-password"
+                                        class="form-input w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                        placeholder="Enter your password" required>
+                                    <button type="button" id="toggle-password"
+                                        class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                                            <path fill-rule="evenodd"
+                                                d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <!-- Password Strength Indicator (hidden by default) -->
+                                <div id="password-strength" class="mt-2 hidden">
+                                    <div class="flex justify-between text-xs text-gray-500 mb-1">
+                                        <span>Password Strength</span>
+                                        <span id="strength-text"></span>
+                                    </div>
+                                    <div class="password-strength w-full bg-gray-200 rounded">
+                                        <div id="strength-bar" class="h-2 rounded transition-all duration-300"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Remember Me -->
+                            <div class="flex items-center">
+                                <input type="checkbox" id="remember-me"
+                                    class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                <label for="remember-me" class="ml-2 block text-sm text-gray-700">
+                                    Remember me for 30 days
+                                </label>
+                            </div>
+
+                            <!-- Login Button -->
+                            <button type="submit"
+                                class="w-full btn-primary py-4 rounded-lg font-accent font-semibold text-lg hover:shadow-lg transition-all">
+                                Sign In to Dashboard
+                            </button>
+                        </form>
+
+                        <!-- Social Login Options -->
+                        <div class="mt-8">
+                            <div class="relative">
+                                <div class="absolute inset-0 flex items-center">
+                                    <div class="w-full border-t border-gray-300"></div>
+                                </div>
+                                <div class="relative flex justify-center text-sm">
+                                    <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 grid grid-cols-2 gap-4">
+                                <button
+                                    class="social-login w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all">
+                                    <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24">
+                                        <path fill="#4285F4"
+                                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                        <path fill="#34A853"
+                                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                        <path fill="#FBBC05"
+                                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                                        <path fill="#EA4335"
+                                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                                    </svg>
+                                    Google
+                                </button>
+
+                                <button
+                                    class="social-login w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                                    </svg>
+                                    Twitter
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sign Up Link -->
+                        <div class="mt-8 text-center">
+                            <p class="text-gray-600">
+                                Don't have an account?
+                                <a href="signup.html"
+                                    class="ml-1 text-primary hover:text-secondary font-semibold transition-colors">
+                                    Sign up now
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 text-center">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <p class="text-gray-700">Signing you in...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">
+                © 2024 West African Support for Small and Mid-Scale Agro Startups. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeLoginPage();
+        });
+
+        function initializeLoginPage() {
+            initializeAnimations();
+            initializeFormHandlers();
+            initializePasswordToggle();
+        }
+
+        function initializeAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function initializeFormHandlers() {
+            const loginForm = document.getElementById('login-form');
+            const passwordInput = document.getElementById('login-password');
+
+            loginForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                handleLogin(this);
+            });
+
+            passwordInput.addEventListener('input', function () {
+                checkPasswordStrength(this.value);
+            });
+        }
+
+        function initializePasswordToggle() {
+            const toggleBtn = document.getElementById('toggle-password');
+            const passwordInput = document.getElementById('login-password');
+
+            toggleBtn.addEventListener('click', function () {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+
+                // Update icon
+                this.innerHTML = type === 'password' ?
+                    '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>' :
+                    '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 001.414-1.414l-1.473-1.473A10.048 10.048 0 0019.59 12c-1.274 4.057-5.064 7-9.542 7s-8.268-2.943-9.542-7a9.95 9.95 0 014.042-5.747L3.707 2.293zM10 12a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>';
+            });
+        }
+
+        function checkPasswordStrength(password) {
+            const strengthDiv = document.getElementById('password-strength');
+            const strengthBar = document.getElementById('strength-bar');
+            const strengthText = document.getElementById('strength-text');
+
+            if (password.length === 0) {
+                strengthDiv.classList.add('hidden');
+                return;
+            }
+
+            strengthDiv.classList.remove('hidden');
+
+            let strength = 0;
+
+            if (password.length >= 8) strength += 1;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength += 1;
+            if (password.match(/[0-9]/)) strength += 1;
+            if (password.match(/[^a-zA-Z0-9]/)) strength += 1;
+
+            const strengthLevels = ['Weak', 'Medium', 'Strong', 'Very Strong'];
+            const strengthClasses = ['strength-weak', 'strength-medium', 'strength-strong', 'strength-strong'];
+
+            strengthText.textContent = strengthLevels[strength - 1] || 'Weak';
+            strengthBar.className = `h-2 rounded transition-all duration-300 ${strengthClasses[strength - 1] || 'strength-weak'}`;
+            strengthBar.style.width = `${(strength / 4) * 100}%`;
+        }
+
+        function handleLogin(form) {
+            const identifier = document.getElementById('login-identifier').value;
+            const password = document.getElementById('login-password').value;
+            const rememberMe = document.getElementById('remember-me').checked;
+
+            if (!identifier || !password) {
+                showNotification('Please fill in all required fields', 'warning');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loading-overlay').classList.remove('hidden');
+
+            // Simulate login process
+            setTimeout(async () => {
+
+                try {
+                    // Use database for authentication
+                    const response = await database.login(identifier, password);
+
+                    document.getElementById('loading-overlay').classList.add('hidden');
+
+                    if (response && response.token) {
+                        showNotification('Login successful! Redirecting to dashboard...', 'success');
+
+                        // Store login info
+                        const sessionData = {
+                            email: response.user.email,
+                            firstName: response.user.firstName,
+                            lastName: response.user.lastName,
+                            userId: response.user._id,
+                            paymentId: response.user.paymentId,
+                            token: response.token,
+                            loginTime: new Date().toISOString()
+                        };
+
+                        localStorage.setItem('wasamsas_user', JSON.stringify(sessionData));
+
+                        // Redirect to dashboard after 2 seconds
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 2000);
+                    } else {
+                        showNotification('Invalid credentials. Please check your email and password.', 'error');
+                    }
+                } catch (error) {
+                    document.getElementById('loading-overlay').classList.add('hidden');
+                    showNotification('An error occurred. Please try again later.', 'error');
+                    console.error(error);
+                }
+            }, 1000);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${getNotificationStyles(type)}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        ${getNotificationIcon(type)}
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                    <div class="ml-auto pl-3">
+                        <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+
+            anime({
+                targets: notification,
+                translateX: [300, 0],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        function getNotificationStyles(type) {
+            const styles = {
+                'info': 'bg-blue-50 border border-blue-200 text-blue-800',
+                'success': 'bg-green-50 border border-green-200 text-green-800',
+                'warning': 'bg-yellow-50 border border-yellow-200 text-yellow-800',
+                'error': 'bg-red-50 border border-red-200 text-red-800'
+            };
+            return styles[type] || styles.info;
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'info': '<svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>',
+                'success': '<svg class="h-5 w-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>',
+                'warning': '<svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>',
+                'error': '<svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>'
+            };
+            return icons[type] || icons.info;
+        }
+    </script>
+</body>
+
+</html>

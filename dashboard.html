@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - West African Support for Small & Mid-Scale Agro Startups</title>
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="database.js"></script>
+
+    <style>
+        :root {
+            --forest-green: #2D5016;
+            --earth-brown: #8B4513;
+            --golden-yellow: #DAA520;
+            --soft-cream: #F5F5DC;
+            --charcoal-gray: #36454F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--soft-cream);
+            color: var(--charcoal-gray);
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-accent {
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--forest-green);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--earth-brown);
+            transform: translateY(-2px);
+        }
+
+        .text-primary {
+            color: var(--forest-green);
+        }
+
+        .text-secondary {
+            color: var(--earth-brown);
+        }
+
+        .bg-accent {
+            background-color: var(--golden-yellow);
+        }
+
+        .sidebar {
+            background: var(--forest-green);
+            color: white;
+            min-height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            z-index: 40;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+        .main-content {
+            margin-left: 0;
+            transition: margin-left 0.3s ease;
+        }
+
+        .main-content.shifted {
+            margin-left: 280px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-under-review {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .progress-bar {
+            background: var(--golden-yellow);
+            height: 8px;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .notification-dot {
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            position: absolute;
+            top: -2px;
+            right: -2px;
+        }
+
+        .chart-container {
+            height: 300px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 30;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-overlay" class="mobile-menu-overlay"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <div class="font-display text-2xl font-bold">
+                    WASAMSAS
+                </div>
+                <button id="close-sidebar" class="md:hidden text-white hover:text-yellow-300">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- User Profile -->
+            <div class="flex items-center mb-8">
+                <div class="w-12 h-12 bg-yellow-300 rounded-full flex items-center justify-center mr-4">
+                    <span class="text-gray-900 font-bold text-lg">AD</span>
+                </div>
+                <div>
+                    <div class="font-semibold">Amina Diallo</div>
+                    <div class="text-sm text-gray-300">Rice Farmer</div>
+                    <div class="text-xs text-yellow-300 mt-1 font-mono" id="user-payment-id">ID: Loading...</div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="space-y-2">
+                <a href="#" class="flex items-center px-4 py-3 rounded-lg bg-yellow-400 text-gray-900 font-semibold">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="grants.html"
+                    class="flex items-center px-4 py-3 rounded-lg hover:bg-white hover:bg-opacity-10 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Grant Programs
+                </a>
+                <a href="#applications"
+                    class="flex items-center px-4 py-3 rounded-lg hover:bg-white hover:bg-opacity-10 transition-colors relative">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    My Applications
+                    <div class="notification-dot"></div>
+                </a>
+                <a href="#documents"
+                    class="flex items-center px-4 py-3 rounded-lg hover:bg-white hover:bg-opacity-10 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Documents
+                </a>
+                <a href="#messages"
+                    class="flex items-center px-4 py-3 rounded-lg hover:bg-white hover:bg-opacity-10 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                    </svg>
+                    Messages
+                </a>
+                <a href="#training"
+                    class="flex items-center px-4 py-3 rounded-lg hover:bg-white hover:bg-opacity-10 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path
+                            d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
+                    </svg>
+                    Training
+                </a>
+                <a href="#settings"
+                    class="flex items-center px-4 py-3 rounded-lg hover:bg-white hover:bg-opacity-10 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+
+            <!-- Logout -->
+            <div class="absolute bottom-6 left-6 right-6">
+                <a href="login.html"
+                    class="flex items-center px-4 py-3 rounded-lg hover:bg-white hover:bg-opacity-10 transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="main-content">
+        <!-- Top Navigation -->
+        <header class="bg-white shadow-sm sticky top-0 z-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <button id="menu-toggle" class="md:hidden text-gray-700 hover:text-primary mr-4">
+                            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                        <h1 class="font-display text-2xl font-bold text-primary">Dashboard</h1>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <!-- Notifications -->
+                        <div class="relative">
+                            <button class="p-2 text-gray-600 hover:text-primary transition-colors">
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 17h5l-5 5v-5zM10.5 3.5a6 6 0 0 1 6 6v0a6 6 0 0 1-6 6v0a6 6 0 0 1-6-6v0a6 6 0 0 1 6-6v0z" />
+                                </svg>
+                                <div class="notification-dot"></div>
+                            </button>
+                        </div>
+
+                        <!-- Profile Dropdown -->
+                        <div class="relative">
+                            <button id="profile-dropdown"
+                                class="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                <div class="w-8 h-8 bg-yellow-300 rounded-full flex items-center justify-center">
+                                    <span class="text-gray-900 font-bold text-sm">AD</span>
+                                </div>
+                                <span class="hidden sm:block font-medium text-gray-700">Amina Diallo</span>
+                                <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+
+                            <div id="profile-menu"
+                                class="hidden absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50">
+                                <a href="#profile" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+                                <a href="#settings" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Settings</a>
+                                <hr>
+                                <a href="login.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="p-4 sm:p-6 lg:p-8">
+            <!-- Welcome Section -->
+            <div class="mb-8 fade-in">
+                <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-8 text-white">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="font-display text-3xl font-bold mb-2">Welcome back, Amina!</h2>
+                            <p class="text-lg opacity-90">Your rice farming grant application is under review. Great
+                                progress!</p>
+                        </div>
+                        <div class="hidden lg:block">
+                            <div class="text-center">
+                                <div class="text-4xl font-bold mb-2">75%</div>
+                                <div class="text-sm opacity-80">Application Progress</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="dashboard-card p-6 fade-in">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Active Applications</p>
+                            <p class="text-3xl font-bold text-primary">3</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card p-6 fade-in">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Approved Grants</p>
+                            <p class="text-3xl font-bold text-green-600">2</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card p-6 fade-in">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Total Funding</p>
+                            <p class="text-3xl font-bold text-secondary">$85K</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card p-6 fade-in">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Training Hours</p>
+                            <p class="text-3xl font-bold text-purple-600">24</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path
+                                    d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Left Column - Applications & Activity -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Active Applications -->
+                    <div class="dashboard-card p-6 fade-in">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="font-display text-xl font-bold text-primary">Active Applications</h3>
+                            <a href="grants.html" class="text-primary hover:text-secondary font-semibold text-sm">Apply
+                                for New Grant</a>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Rice Farming Application -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center">
+                                        <div
+                                            class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                                            <svg class="w-5 h-5 text-yellow-600" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path
+                                                    d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Rice Cultivation Grant</h4>
+                                            <p class="text-sm text-gray-600">Application #RCE-2024-001</p>
+                                        </div>
+                                    </div>
+                                    <span class="status-badge status-under-review">Under Review</span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                        <span>Application Progress</span>
+                                        <span>75%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="progress-bar" style="width: 75%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-gray-600">Submitted: March 15, 2024</span>
+                                    <span class="font-semibold text-primary">$45,000 requested</span>
+                                </div>
+                            </div>
+
+                            <!-- Poultry Farming Application -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center">
+                                        <div
+                                            class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center mr-3">
+                                            <svg class="w-5 h-5 text-orange-600" fill="currentColor"
+                                                viewBox="0 0 20 20">
+                                                <path
+                                                    d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Poultry Farming Grant</h4>
+                                            <p class="text-sm text-gray-600">Application #PLY-2024-002</p>
+                                        </div>
+                                    </div>
+                                    <span class="status-badge status-pending">Pending</span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                        <span>Application Progress</span>
+                                        <span>25%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="progress-bar" style="width: 25%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-gray-600">Submitted: April 2, 2024</span>
+                                    <span class="font-semibold text-primary">$35,000 requested</span>
+                                </div>
+                            </div>
+
+                            <!-- Fish Farming Application -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center">
+                                        <div
+                                            class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                            <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                                <path
+                                                    d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-gray-900">Fish Farming Grant</h4>
+                                            <p class="text-sm text-gray-600">Application #FIS-2024-003</p>
+                                        </div>
+                                    </div>
+                                    <span class="status-badge status-approved">Approved</span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <div class="flex justify-between text-sm text-gray-600 mb-1">
+                                        <span>Application Progress</span>
+                                        <span>100%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="progress-bar" style="width: 100%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-gray-600">Approved: February 28, 2024</span>
+                                    <span class="font-semibold text-green-600">$50,000 approved</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="dashboard-card p-6 fade-in">
+                        <h3 class="font-display text-xl font-bold text-primary mb-6">Recent Activity</h3>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div
+                                    class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">
+                                        <span class="font-semibold">Fish Farming Grant</span> approved successfully
+                                    </p>
+                                    <p class="text-xs text-gray-500">2 days ago</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">
+                                        Document verification completed for <span class="font-semibold">Rice Cultivation
+                                            Grant</span>
+                                    </p>
+                                    <p class="text-xs text-gray-500">1 week ago</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <svg class="w-4 h-4 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M10 2L3 7v11a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V7l-7-5z" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">
+                                        New training module available: <span class="font-semibold">Modern Rice
+                                            Cultivation Techniques</span>
+                                    </p>
+                                    <p class="text-xs text-gray-500">1 week ago</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div
+                                    class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <svg class="w-4 h-4 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path
+                                            d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">
+                                        Message from support team about <span class="font-semibold">Poultry Grant
+                                            Application</span>
+                                    </p>
+                                    <p class="text-xs text-gray-500">2 weeks ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Analytics & Quick Actions -->
+                <div class="space-y-8">
+                    <!-- Application Analytics -->
+                    <div class="dashboard-card p-6 fade-in">
+                        <h3 class="font-display text-xl font-bold text-primary mb-6">Application Analytics</h3>
+                        <div id="analytics-chart" class="chart-container"></div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card p-6 fade-in">
+                        <h3 class="font-display text-xl font-bold text-primary mb-6">Quick Actions</h3>
+
+                        <div class="space-y-3">
+                            <a href="grants.html"
+                                class="block w-full btn-primary py-3 px-4 rounded-lg text-center font-semibold">
+                                Apply for New Grant
+                            </a>
+                            <button
+                                class="block w-full border-2 border-primary text-primary py-3 px-4 rounded-lg font-semibold hover:bg-primary hover:text-white transition-all">
+                                Upload Documents
+                            </button>
+                            <button
+                                class="block w-full border-2 border-gray-300 text-gray-700 py-3 px-4 rounded-lg font-semibold hover:bg-gray-50 transition-all">
+                                Schedule Consultation
+                            </button>
+                            <button
+                                class="block w-full border-2 border-gray-300 text-gray-700 py-3 px-4 rounded-lg font-semibold hover:bg-gray-50 transition-all">
+                                View Training Materials
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Deadlines -->
+                    <div class="dashboard-card p-6 fade-in">
+                        <h3 class="font-display text-xl font-bold text-primary mb-6">Upcoming Deadlines</h3>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center p-3 bg-red-50 rounded-lg border border-red-200">
+                                <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-red-900">Document Submission</h4>
+                                    <p class="text-sm text-red-700">Rice Cultivation Grant</p>
+                                    <p class="text-xs text-red-600">Due: Tomorrow</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                                <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-5 h-5 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-yellow-900">Site Inspection</h4>
+                                    <p class="text-sm text-yellow-700">Fish Farming Project</p>
+                                    <p class="text-xs text-yellow-600">Due: Next Week</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-blue-900">Training Session</h4>
+                                    <p class="text-sm text-blue-700">Modern Farming Techniques</p>
+                                    <p class="text-xs text-blue-600">Due: April 25, 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeDashboard();
+        });
+
+        function initializeDashboard() {
+            initializeAnimations();
+            initializeSidebar();
+            initializeProfileDropdown();
+            initializeAnalyticsChart();
+            loadUserData();
+        }
+
+        function initializeAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function initializeSidebar() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+            const closeSidebar = document.getElementById('close-sidebar');
+
+            menuToggle.addEventListener('click', function () {
+                sidebar.classList.add('open');
+                mobileOverlay.classList.add('active');
+            });
+
+            closeSidebar.addEventListener('click', closeSidebarMenu);
+            mobileOverlay.addEventListener('click', closeSidebarMenu);
+
+            function closeSidebarMenu() {
+                sidebar.classList.remove('open');
+                mobileOverlay.classList.remove('active');
+            }
+
+            // Handle desktop sidebar
+            if (window.innerWidth >= 768) {
+                sidebar.classList.add('open');
+                mainContent.classList.add('shifted');
+            }
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 768) {
+                    sidebar.classList.add('open');
+                    mainContent.classList.add('shifted');
+                    mobileOverlay.classList.remove('active');
+                } else {
+                    sidebar.classList.remove('open');
+                    mainContent.classList.remove('shifted');
+                }
+            });
+        }
+
+        function initializeProfileDropdown() {
+            const profileDropdown = document.getElementById('profile-dropdown');
+            const profileMenu = document.getElementById('profile-menu');
+
+            profileDropdown.addEventListener('click', function (e) {
+                e.stopPropagation();
+                profileMenu.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', function () {
+                profileMenu.classList.add('hidden');
+            });
+        }
+
+        function initializeAnalyticsChart() {
+            const chartElement = document.getElementById('analytics-chart');
+            if (chartElement && typeof echarts !== 'undefined') {
+                const chart = echarts.init(chartElement);
+
+                const option = {
+                    backgroundColor: 'transparent',
+                    tooltip: {
+                        trigger: 'axis',
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        textStyle: {
+                            color: '#fff'
+                        }
+                    },
+                    legend: {
+                        data: ['Applications', 'Approvals'],
+                        textStyle: {
+                            color: '#666'
+                        }
+                    },
+                    grid: {
+                        left: '3%',
+                        right: '4%',
+                        bottom: '3%',
+                        containLabel: true
+                    },
+                    xAxis: {
+                        type: 'category',
+                        boundaryGap: false,
+                        data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        axisLine: {
+                            lineStyle: {
+                                color: '#ddd'
+                            }
+                        },
+                        axisLabel: {
+                            color: '#666'
+                        }
+                    },
+                    yAxis: {
+                        type: 'value',
+                        axisLine: {
+                            lineStyle: {
+                                color: '#ddd'
+                            }
+                        },
+                        axisLabel: {
+                            color: '#666'
+                        },
+                        splitLine: {
+                            lineStyle: {
+                                color: '#f0f0f0'
+                            }
+                        }
+                    },
+                    series: [
+                        {
+                            name: 'Applications',
+                            type: 'line',
+                            smooth: true,
+                            data: [1, 2, 3, 2, 3, 3],
+                            itemStyle: {
+                                color: '#2D5016'
+                            },
+                            areaStyle: {
+                                color: {
+                                    type: 'linear',
+                                    x: 0,
+                                    y: 0,
+                                    x2: 0,
+                                    y2: 1,
+                                    colorStops: [{
+                                        offset: 0, color: 'rgba(45, 80, 22, 0.3)'
+                                    }, {
+                                        offset: 1, color: 'rgba(45, 80, 22, 0.1)'
+                                    }]
+                                }
+                            }
+                        },
+                        {
+                            name: 'Approvals',
+                            type: 'line',
+                            smooth: true,
+                            data: [0, 1, 1, 2, 2, 2],
+                            itemStyle: {
+                                color: '#DAA520'
+                            },
+                            areaStyle: {
+                                color: {
+                                    type: 'linear',
+                                    x: 0,
+                                    y: 0,
+                                    x2: 0,
+                                    y2: 1,
+                                    colorStops: [{
+                                        offset: 0, color: 'rgba(218, 165, 32, 0.3)'
+                                    }, {
+                                        offset: 1, color: 'rgba(218, 165, 32, 0.1)'
+                                    }]
+                                }
+                            }
+                        }
+                    ]
+                };
+
+                chart.setOption(option);
+
+                window.addEventListener('resize', function () {
+                    chart.resize();
+                });
+            }
+        }
+
+        async function loadUserData() {
+            // Check for session
+            const sessionData = localStorage.getItem('wasamsas_user');
+
+            if (!sessionData) {
+                // Redirect to login if no session
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const session = JSON.parse(sessionData);
+
+            try {
+                // Fetch full user data from database
+                const user = await database.findUserByEmail(session.email);
+
+                if (user) {
+                    // Update UI with user data
+                    updateUserProfile(user);
+
+                    // Load user applications
+                    await loadUserApplications(user._id);
+                } else {
+                    // Invalid session or user not found
+                    localStorage.removeItem('wasamsas_user');
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+                // Optionally handle offline state or error
+            }
+        }
+
+        function updateUserProfile(user) {
+            // Update name in sidebar and header
+            const nameElements = document.querySelectorAll('.font-semibold, .font-medium');
+
+            // This is a bit generic, let's target specific elements if possible or use a more robust selection
+            // For now, we'll update specific known locations based on the HTML structure
+
+            // Sidebar profile name
+            const sidebarName = document.querySelector('#sidebar .font-semibold');
+            if (sidebarName) sidebarName.textContent = `${user.firstName} ${user.lastName}`;
+
+            // Header profile name
+            const headerName = document.querySelector('#profile-dropdown span.font-medium');
+            if (headerName) headerName.textContent = `${user.firstName} ${user.lastName}`;
+
+            // Welcome message
+            const welcomeMsg = document.querySelector('.font-display.text-3xl');
+            if (welcomeMsg) welcomeMsg.textContent = `Welcome back, ${user.firstName}!`;
+
+            // Initials
+            const initials = `${user.firstName[0]}${user.lastName[0]}`;
+            document.querySelectorAll('.rounded-full span.font-bold').forEach(el => {
+                el.textContent = initials;
+            });
+
+            // Payment ID
+            const paymentIdEl = document.getElementById('user-payment-id');
+            if (paymentIdEl && user.paymentId) {
+                paymentIdEl.textContent = `ID: ${user.paymentId}`;
+            }
+        }
+
+        async function loadUserApplications(userId) {
+            const applications = await database.getUserApplications(userId);
+            const applicationsContainer = document.querySelector('.lg\\:col-span-2 .space-y-4');
+
+            if (applicationsContainer && applications.length > 0) {
+                applicationsContainer.innerHTML = applications.map(app => createApplicationCard(app)).join('');
+
+                // Update stats
+                updateStats(applications);
+            } else if (applicationsContainer) {
+                applicationsContainer.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        <p>You haven't applied for any grants yet.</p>
+                        <a href="grants.html" class="text-primary hover:text-secondary font-semibold mt-2 inline-block">Start an Application</a>
+                    </div>
+                `;
+            }
+        }
+
+        function createApplicationCard(app) {
+            const grant = database.getGrantById(app.grantId) || { name: app.grantType + ' Grant' };
+            const progress = calculateProgress(app);
+            const statusClass = getStatusClass(app.status);
+            const statusLabel = getStatusLabel(app.status);
+
+            return `
+                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900">${grant.name}</h4>
+                                <p class="text-sm text-gray-600">Application #${app._id.substr(-8).toUpperCase()}</p>
+                            </div>
+                        </div>
+                        <span class="status-badge ${statusClass}">${statusLabel}</span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="flex justify-between text-sm text-gray-600 mb-1">
+                            <span>Application Progress</span>
+                            <span>${progress}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="progress-bar" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600">Submitted: ${new Date(app.createdAt).toLocaleDateString()}</span>
+                        <span class="font-semibold text-primary">$${app.fundingAmount ? app.fundingAmount.toLocaleString() : '0'} requested</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateProgress(app) {
+            // Simple progress calculation based on stage
+            const stages = {
+                'application_submitted': 25,
+                'under_review': 50,
+                'interview_scheduled': 75,
+                'final_decision': 90,
+                'approved': 100,
+                'rejected': 100
+            };
+            return stages[app.stage] || 25;
+        }
+
+        function getStatusClass(status) {
+            const classes = {
+                'pending': 'status-pending',
+                'under_review': 'status-under-review',
+                'approved': 'status-approved',
+                'rejected': 'status-rejected'
+            };
+            return classes[status] || 'status-pending';
+        }
+
+        function getStatusLabel(status) {
+            return status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function updateStats(applications) {
+            const activeCount = applications.filter(app => app.status !== 'rejected' && app.status !== 'approved').length;
+            const approvedCount = applications.filter(app => app.status === 'approved').length;
+            const totalFunding = applications
+                .filter(app => app.status === 'approved')
+                .reduce((sum, app) => sum + (app.fundingAmount || 0), 0);
+
+            // Update stats cards
+            // Note: This relies on the order of cards in the HTML, which is fragile but works for this quick fix
+            const statValues = document.querySelectorAll('.dashboard-card .text-3xl');
+            if (statValues.length >= 3) {
+                statValues[0].textContent = activeCount;
+                statValues[1].textContent = approvedCount;
+                statValues[2].textContent = '$' + (totalFunding / 1000).toFixed(0) + 'K';
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm ${getNotificationStyles(type)}`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        ${getNotificationIcon(type)}
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium">${message}</p>
+                    </div>
+                    <div class="ml-auto pl-3">
+                        <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+
+            anime({
+                targets: notification,
+                translateX: [300, 0],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        function getNotificationStyles(type) {
+            const styles = {
+                'info': 'bg-blue-50 border border-blue-200 text-blue-800',
+                'success': 'bg-green-50 border border-green-200 text-green-800',
+                'warning': 'bg-yellow-50 border border-yellow-200 text-yellow-800',
+                'error': 'bg-red-50 border border-red-200 text-red-800'
+            };
+            return styles[type] || styles.info;
+        }
+
+        function getNotificationIcon(type) {
+            const icons = {
+                'info': '<svg class="h-5 w-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>',
+                'success': '<svg class="h-5 w-5 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>',
+                'warning': '<svg class="h-5 w-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>',
+                'error': '<svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>'
+            };
+            return icons[type] || icons.info;
+        }
+    </script>
+</body>
+
+</html>
